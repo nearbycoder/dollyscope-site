@@ -1,4 +1,1161 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dollyscope</title>
-<style>:root{color-scheme:dark light}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0d;color:#f4f1ea;font:16px/1.5 system-ui,sans-serif}@media (prefers-color-scheme:light){body{background:#f4f1ea;color:#111014}}</style>
-</head><body><main><h1>Dollyscope</h1><p>The website is on its way.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Dollyscope: screen recordings that edit themselves. Windows, Mac and Linux. Pay once.</title>
+    <meta name="description" content="Hit record. We’ll direct. Dollyscope is a native screen recorder for Windows, macOS and Linux that adds smooth auto-zoom, a gliding cursor, backgrounds and captions automatically. No account, no subscription: $59 at launch.">
+    <link rel="canonical" href="https://nearbycoder.github.io/dollyscope-site/">
+    
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#08080A" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="/dollyscope-site/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/dollyscope-site/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/dollyscope-site/apple-touch-icon.png">
+    <link rel="manifest" href="/dollyscope-site/site.webmanifest">
+    <link rel="preload" href="/dollyscope-site/_astro/display.BpGiN4uK.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/dollyscope-site/_astro/inter.DBAyGOBV.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="/dollyscope-site/media/hero-poster.jpg" fetchpriority="high"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dollyscope","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, macOS 13 or later, Linux","description":"A desktop screen recorder that makes recordings look professionally edited automatically: auto-zoom, cursor smoothing, backgrounds and captions. One-time purchase.","url":"https://nearbycoder.github.io/dollyscope-site/","image":"https://nearbycoder.github.io/dollyscope-site/og/home.png","offers":{"@type":"Offer","price":"59","priceCurrency":"USD","url":"https://nearbycoder.github.io/dollyscope-site/buy/"}}</script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dollyscope">
+    <meta property="og:title" content="Dollyscope: screen recordings that edit themselves. Windows, Mac and Linux. Pay once.">
+    <meta property="og:description" content="Hit record. We’ll direct. Dollyscope is a native screen recorder for Windows, macOS and Linux that adds smooth auto-zoom, a gliding cursor, backgrounds and captions automatically. No account, no subscription: $59 at launch.">
+    <meta property="og:url" content="https://nearbycoder.github.io/dollyscope-site/">
+    <meta property="og:image" content="https://nearbycoder.github.io/dollyscope-site/og/home.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dollyscope: Hit record. We’ll direct. Windows, Mac and Linux. Pay once.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dollyscope: screen recordings that edit themselves. Windows, Mac and Linux. Pay once.">
+    <meta name="twitter:description" content="Hit record. We’ll direct. Dollyscope is a native screen recorder for Windows, macOS and Linux that adds smooth auto-zoom, a gliding cursor, backgrounds and captions automatically. No account, no subscription: $59 at launch.">
+    <meta name="twitter:image" content="https://nearbycoder.github.io/dollyscope-site/og/home.png">
+    <meta name="twitter:image:alt" content="Dollyscope: Hit record. We’ll direct. Windows, Mac and Linux. Pay once.">
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('ds-theme');
+          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  <style>@font-face{font-family:DS Display;src:url(/dollyscope-site/_astro/display.BpGiN4uK.woff2)format("woff2");font-weight:500 900;font-style:normal;font-display:swap}@font-face{font-family:DS Sans;src:url(/dollyscope-site/_astro/inter.DBAyGOBV.woff2)format("woff2");font-weight:400 700;font-style:normal;font-display:swap}@font-face{font-family:DS Mono;src:url(/dollyscope-site/_astro/mono.D2-RC6AE.woff2)format("woff2");font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:DS Display Fallback;src:local(Impact),local(Impact Regular);size-adjust:95.7%;ascent-override:102.8%;descent-override:22.3%;line-gap-override:0%}@font-face{font-family:DS Sans Fallback;src:local(Arial),local(ArialMT),local(Helvetica Neue),local(Roboto);size-adjust:107.1%;ascent-override:90.4%;descent-override:22.5%;line-gap-override:0%}:root{color-scheme:dark;--stage:#08080a;--stage-2:#111014;--stage-3:#19181d;--stage-4:#232227;--bar:#000;--line:#f4f1ea1f;--line-strong:#f4f1ea42;--ink:#f4f1ea;--ink-2:#bdb6aa;--ink-3:#948d82;--amber:#ffb13b;--amber-ink:#ffb13b;--amber-display:#ffb13b;--amber-soft:#ffb13b24;--on-amber:#140d02;--tally:#ff453a;--tally-ink:#ff6a5f;--tally-strong:#cf281c;--screen:#0d0d10;--screen-ink:#f4f1ea;--film:#000;--film-ink:#f4f1ea;--grain-opacity:.075;--leak-1:#ff8c2833;--leak-2:#ff453a1c;--vignette:#0000008c;--shadow-screen:0 50px 120px -30px #000000e6, 0 0 0 1px #ffffff12;--shadow-card:0 30px 80px -40px #000000e6;--sprocket:#2a282e;--viz-surface:#111014;--viz-accent:#d9840f;--viz-muted:#6a645d;--font-display:"DS Display", "DS Display Fallback", "Arial Narrow", Impact, sans-serif-condensed, sans-serif;--font-sans:"DS Sans", "DS Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--font-mono:"DS Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;--gutter:clamp(16px, 4.2vw, 48px);--maxw:1280px;--radius:14px;--radius-lg:22px;--spring:cubic-bezier(.2, 1.3, .3, 1);--push:cubic-bezier(.22, 1, .36, 1);--cut:cubic-bezier(.7, 0, .3, 1)}@supports (transition-timing-function:linear(0, 1)){:root{--spring:linear(0, .071, .235, .434, .627, .792, .918, 1.005, 1.056, 1.079, 1.083, 1.074, 1.059, 1.043, 1.027, 1.014, 1.005, .998, .995, .993, .993, .994, .995, .997, .998, .999, 1);--push:linear(0, .045, .149, .278, .411, .535, .643, .734, .807, .865, .909, .941, .964, .98, .991, .998, 1.002, 1.004, 1.005, 1.005, 1.004, 1.003, 1.002, 1.001, 1)}}:root[data-theme=light]{color-scheme:light;--stage:#f3efe6;--stage-2:#ebe6db;--stage-3:#fffdf8;--stage-4:#e2dccf;--bar:#141217;--line:#14121721;--line-strong:#14121747;--ink:#141217;--ink-2:#48423a;--ink-3:#635c52;--amber:#ffb13b;--amber-ink:#8a4f00;--amber-display:#b86200;--amber-soft:#ffb13b3d;--on-amber:#140d02;--tally:#e8382c;--tally-ink:#b42318;--screen:#141217;--screen-ink:#f4f1ea;--film:#141217;--film-ink:#f4f1ea;--grain-opacity:.05;--leak-1:#ffaa3c52;--leak-2:#ff60401f;--vignette:#785a281a;--shadow-screen:0 50px 100px -40px #3c280a73, 0 0 0 1px #1412171a;--shadow-card:0 30px 70px -40px #3c280a59;--sprocket:#f3efe6;--viz-surface:#fffdf8;--viz-accent:#c27400;--viz-muted:#5e5850}@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--stage:#f3efe6;--stage-2:#ebe6db;--stage-3:#fffdf8;--stage-4:#e2dccf;--bar:#141217;--line:#14121721;--line-strong:#14121747;--ink:#141217;--ink-2:#48423a;--ink-3:#635c52;--amber:#ffb13b;--amber-ink:#8a4f00;--amber-display:#b86200;--amber-soft:#ffb13b3d;--on-amber:#140d02;--tally:#e8382c;--tally-ink:#b42318;--screen:#141217;--screen-ink:#f4f1ea;--film:#141217;--film-ink:#f4f1ea;--grain-opacity:.05;--leak-1:#ffaa3c52;--leak-2:#ff60401f;--vignette:#785a281a;--shadow-screen:0 50px 100px -40px #3c280a73, 0 0 0 1px #1412171a;--shadow-card:0 30px 70px -40px #3c280a59;--sprocket:#f3efe6;--viz-surface:#fffdf8;--viz-accent:#c27400;--viz-muted:#5e5850}}*,:before,:after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:88px}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}body{background:var(--stage);color:var(--ink);font-family:var(--font-sans);font-synthesis:none;text-rendering:optimizelegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;margin:0;font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.6;overflow-x:clip}img,svg,video{max-width:100%;display:block}video{height:auto}h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0}ul[role=list],ol[role=list]{padding:0;list-style:none}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-color:var(--amber)}button,input,select,textarea{font:inherit;color:inherit}strong{font-weight:650}::selection{background:var(--amber);color:var(--on-amber)}:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}[hidden]{display:none!important}.visually-hidden{clip:rect(0 0 0 0);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;position:absolute!important}.skip-link{z-index:100;background:var(--amber);color:var(--on-amber);border-radius:10px;padding:12px 18px;font-weight:650;text-decoration:none;position:absolute;top:-100px;left:12px}.skip-link:focus{top:12px}.wrap{width:min(100% - 2 * var(--gutter), var(--maxw));margin-inline:auto}.wrap--narrow{width:min(100% - 2 * var(--gutter), 860px);margin-inline:auto}.section{padding-block:clamp(64px,9vw,128px);position:relative}.stack>*+*{margin-top:var(--stack,1rem)}.display{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.005em;font-kerning:normal;font-weight:760;line-height:.88}.display--xl{font-size:clamp(3.4rem,16vw,12rem);line-height:.84}.display--lg{font-size:clamp(2.9rem,9vw,8rem)}.display--md{font-size:clamp(2.3rem,5.6vw,4.75rem);line-height:.92}.cq{container-type:inline-size}.display--fit{font-size:clamp(2.2rem, calc(var(--fit,16) * 1cqi), var(--fit-max,7rem))}.display--fit .line>span,.display--fit>.line{white-space:nowrap}.display--sm{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:.95}.amber{color:var(--amber-display)}.lede{color:var(--ink-2);max-width:40em;font-size:clamp(1.08rem,1rem + .45vw,1.3rem);line-height:1.55}.muted{color:var(--ink-2)}.fine{color:var(--ink-3);font-size:.8125rem;line-height:1.5}.mono,.label{font-family:var(--font-mono);font-weight:500}.label{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;line-height:1.4}.tabular{font-variant-numeric:tabular-nums}.strike{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--tally);text-decoration-thickness:2px;position:relative}.prose{max-width:44em}.prose p+p,.prose p+ul,.prose ul+p{margin-top:1em}.slate{color:var(--ink-3);align-items:center;gap:14px;display:flex}.slate__sc{border:1px solid var(--line-strong);color:var(--ink);white-space:nowrap;border-radius:999px;align-items:center;gap:8px;padding:5px 10px 5px 8px;display:inline-flex}.slate__sc:before{content:"";background:var(--amber);width:7px;height:7px;box-shadow:0 0 10px var(--amber);border-radius:50%}.slate__rule{background:linear-gradient(90deg, var(--line-strong), transparent);flex:1;min-width:24px;height:1px}.slate__title{color:var(--ink-2);white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}.slate__tc{white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}@media (width<=520px){.slate{gap:10px}.banner{flex-wrap:wrap;gap:6px 12px;padding:12px 14px 12px 26px}.banner:before{width:12px;margin:0;position:absolute;top:0;bottom:0;left:0}.banner>span{flex:100%}.slate__rule{min-width:12px}.slate__tc{flex:0 auto}}@media (width<=420px){.slate__tc{display:none}}.btn{--btn-bg:transparent;--btn-ink:var(--ink);--btn-line:var(--line-strong);border:1px solid var(--btn-line);background:var(--btn-bg);min-height:48px;color:var(--btn-ink);cursor:pointer;white-space:nowrap;transition:transform .5s var(--spring), background-color .2s ease, border-color .2s ease, box-shadow .3s ease;border-radius:999px;justify-content:center;align-items:center;gap:10px;padding:12px 22px;font-size:1rem;font-weight:650;line-height:1.2;text-decoration:none;display:inline-flex;position:relative}.btn:hover{--btn-line:var(--ink-3);transform:translateY(-2px)}.btn:active{transition-duration:.1s;transform:translateY(0)scale(.98)}.btn--primary{--btn-bg:var(--amber);--btn-ink:var(--on-amber);--btn-line:var(--amber);box-shadow:0 10px 40px -12px #ffb13b8c}.btn--primary:hover{--btn-line:var(--amber);box-shadow:0 16px 50px -12px #ffb13bbf}.btn--lg{min-height:56px;padding:14px 28px;font-size:1.0625rem}.btn--sm{min-height:40px;padding:8px 16px;font-size:.9375rem}.btn[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;box-shadow:none;transform:none}.btn .strike{color:inherit;opacity:.75;font-weight:500}.btn__price{align-items:baseline;gap:6px;display:inline-flex}.btn svg{flex:none}.site-header{z-index:50;background:color-mix(in srgb, var(--stage) 82%, transparent);backdrop-filter:blur(14px)saturate(1.3);border-bottom:1px solid var(--line);position:sticky;top:0}.site-header__inner{align-items:center;gap:18px;min-height:68px;display:flex}.brand{border-radius:10px;align-items:center;gap:10px;margin-right:auto;text-decoration:none;display:inline-flex}.brand__mark{flex:none;width:32px;height:32px}.brand__name{font-family:var(--font-display);letter-spacing:.06em;text-transform:uppercase;font-size:1.45rem;font-weight:800;line-height:1}.nav{align-items:center;gap:4px;display:flex}.nav a{color:var(--ink-2);border-radius:10px;padding:10px 12px;font-size:.9375rem;font-weight:500;text-decoration:none}.nav a:hover,.nav a[aria-current=page]{color:var(--ink)}.nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:6px}.header-actions{align-items:center;gap:8px;display:flex}.menu{display:none;position:relative}.menu>summary{border:1px solid var(--line-strong);cursor:pointer;border-radius:12px;justify-content:center;align-items:center;width:44px;height:44px;list-style:none;display:inline-flex}.menu>summary::-webkit-details-marker{display:none}.menu__panel{border:1px solid var(--line-strong);background:var(--stage-3);min-width:220px;box-shadow:var(--shadow-card);border-radius:16px;padding:8px;position:absolute;top:calc(100% + 10px);right:0}.menu__panel a{border-radius:10px;padding:12px 14px;font-weight:500;text-decoration:none;display:block}.menu__panel a:hover{background:var(--stage-4)}@media (width<=900px){.nav{display:none}.menu{display:block}.header-download{display:none}}@media (width<=420px){.brand__name{font-size:1.25rem}.site-header__inner{gap:8px}.header-buy .btn__price .strike{display:none}}.lights{border:1px solid var(--line-strong);cursor:pointer;width:44px;height:44px;color:var(--ink);transition:transform .5s var(--spring);background:0 0;border-radius:12px;justify-content:center;align-items:center;display:inline-flex;position:relative}.lights>svg{position:absolute}.lights:hover{transform:rotate(-12deg)}.lights__sun,.lights__moon{transition:opacity .3s ease, transform .6s var(--spring)}.lights__sun{opacity:1}.lights__moon{opacity:0;transform:scale(.6)}:root[data-theme=light] .lights__sun{opacity:0;transform:scale(.6)rotate(-40deg)}:root[data-theme=light] .lights__moon{opacity:1;transform:none}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .lights__sun{opacity:0;transform:scale(.6)rotate(-40deg)}:root:not([data-theme=dark]) .lights__moon{opacity:1;transform:none}}.grain{pointer-events:none;z-index:60;opacity:var(--grain-opacity);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;position:fixed;inset:-50%}@media (prefers-reduced-motion:no-preference){.grain{animation:.9s steps(5,end) infinite grain}}@keyframes grain{0%{transform:translate(0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}to{transform:translate(0)}}.leak{pointer-events:none;filter:none;z-index:0;border-radius:50%;position:absolute}.leak--amber{background:radial-gradient(closest-side, var(--leak-1), transparent)}.leak--red{background:radial-gradient(closest-side, var(--leak-2), transparent)}@media (prefers-reduced-motion:no-preference){.leak{animation:18s ease-in-out infinite alternate drift}.leak--red{animation-duration:23s;animation-delay:-6s}}@keyframes drift{0%{transform:translate(-4%,-2%)scale(1)}to{transform:translate(5%,4%)scale(1.12)}}.js .reveal{opacity:0;transition:opacity .7s ease, transform 1s var(--spring);transition-delay:calc(var(--i,0) * 90ms);transform:translateY(28px)}.js .reveal.is-in{opacity:1;transform:none}.js .lines .line{margin-block:-.06em;padding-block:.06em;display:block;overflow:hidden}.js .lines .line>span{transition:transform 1.05s var(--spring);transition-delay:calc(var(--i,0) * .11s);display:block;transform:translateY(108%)}.js .lines.is-in .line>span{transform:none}.js .push{transition:transform 1.4s var(--push);transform:scale(.94)}.js .push.is-in{transform:none}.paused,.paused *{animation-play-state:paused!important}.card{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--stage-2);position:relative}.chip{border:1px solid var(--line-strong);font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;border-radius:999px;align-items:center;gap:6px;padding:4px 10px;font-size:.75rem;display:inline-flex}.rec-dot{background:var(--tally);width:9px;height:9px;box-shadow:0 0 12px var(--tally);border-radius:50%;display:inline-block}@media (prefers-reduced-motion:no-preference){.rec-dot--blink{animation:1.2s steps(2,jump-none) infinite blink}}@keyframes blink{50%{opacity:.2}}.check-list{gap:12px;padding:0;list-style:none;display:grid}.check-list li{padding-left:30px;position:relative}.check-list li:before{content:"";border-left:2.5px solid var(--amber-ink);border-bottom:2.5px solid var(--amber-ink);width:15px;height:8px;position:absolute;top:.42em;left:2px;transform:rotate(-45deg)}.banner{border:1px solid var(--line-strong);background:var(--stage-3);border-radius:12px;align-items:center;gap:14px;padding:12px 16px 12px 0;font-size:.9375rem;display:flex;position:relative;overflow:hidden}.banner:before{content:"";background:repeating-linear-gradient(-45deg, var(--ink) 0 9px, var(--stage-3) 9px 18px);flex:none;align-self:stretch;width:54px;margin-block:-12px}.banner--tally{border-color:color-mix(in srgb, var(--tally) 55%, transparent)}.banner--tally:before{background:repeating-linear-gradient(-45deg, var(--tally) 0 9px, var(--stage-3) 9px 18px)}.banner strong{font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tally-ink);white-space:nowrap;font-weight:500}.field{gap:8px;display:grid}.field label,.field .field__label{font-size:.9375rem;font-weight:600}.field__hint{color:var(--ink-3);font-size:.8125rem}.input{border:1px solid var(--line-strong);background:var(--stage);width:100%;min-height:50px;color:var(--ink);border-radius:12px;padding:12px 14px;font-size:1rem;transition:border-color .2s,box-shadow .2s}.input::placeholder{color:var(--ink-3);opacity:1}.input:hover{border-color:var(--ink-3)}.input:focus-visible{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft);outline:none}.input[aria-invalid=true]{border-color:var(--tally)}.form-error{color:var(--tally-ink);font-size:.9375rem;font-weight:500}.page-head{padding-block:clamp(48px,8vw,110px) clamp(28px,4vw,56px);position:relative;overflow:hidden}.page-head .display,.page-head .lede{margin-top:22px}.credits{border-top:1px solid var(--line);background:radial-gradient(60% 50% at 50% 0%, var(--amber-soft), transparent 70%), var(--stage);text-align:center;padding-block:clamp(64px,9vw,120px) 40px;position:relative}.credits__mark{width:56px;height:56px;margin:0 auto 18px}.credits__title{font-family:var(--font-display);letter-spacing:.08em;font-size:clamp(2.2rem,6vw,3.6rem);font-weight:780;line-height:1}.credits__roll{gap:6px;max-width:640px;margin:40px auto 0;display:grid}.credits__row{grid-template-columns:1fr 1fr;align-items:baseline;gap:36px;display:grid}.credits__role{text-align:right;font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-size:.75rem;position:relative}.credits__role:after{content:"";background:var(--line-strong);border-radius:50%;width:4px;height:4px;margin-top:-2px;position:absolute;top:50%;right:-20px}.credits__name{text-align:left;font-family:var(--font-display);letter-spacing:.06em;text-transform:uppercase;margin:0;font-size:1.3rem;font-weight:700}.credits__nav{text-align:left;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;max-width:920px;margin:64px auto 0;display:grid}.credits__nav h2{font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px;font-size:.75rem;font-weight:500}.credits__nav ul{gap:4px;padding:0;list-style:none;display:grid}.credits__nav a{color:var(--ink-2);padding:6px 0;text-decoration:none;display:inline-block}.credits__nav a:hover{color:var(--ink);text-decoration:underline}.credits__fin{color:var(--ink-3);justify-items:center;gap:10px;margin-top:72px;font-size:.875rem;display:grid}.credits__fin .label{color:var(--ink-2)}@media (width<=760px){.credits__nav{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (width<=420px){.credits__row{text-align:center;grid-template-columns:1fr;gap:0;margin-bottom:10px}.credits__role,.credits__name{text-align:center}.credits__role:after{display:none}}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.001ms!important;transition-delay:0s!important;animation-duration:.001ms!important;animation-iteration-count:1!important}.js .reveal,.js .lines .line>span,.js .push{opacity:1;transform:none}}@property --tc-f{syntax:"<integer>";inherits:false;initial-value:0}@property --tc-s{syntax:"<integer>";inherits:false;initial-value:0}@property --tc-m{syntax:"<integer>";inherits:false;initial-value:0}.tc{font-family:var(--font-mono);counter-reset:tcm var(--tc-m) tcs var(--tc-s) tcf var(--tc-f)}.tc:after{content:"00:" counter(tcm, decimal-leading-zero) ":" counter(tcs, decimal-leading-zero) ":" counter(tcf, decimal-leading-zero)}@media (prefers-reduced-motion:no-preference){.tc{animation:1s steps(24,end) infinite tc-f,60s steps(60,end) infinite tc-s,3600s steps(60,end) infinite tc-m}}@keyframes tc-f{to{--tc-f:24}}@keyframes tc-s{to{--tc-s:60}}@keyframes tc-m{to{--tc-m:60}}main:focus{outline:none}
+.screen[data-astro-cid-iwfqfkjb]{position:relative}.screen__frame[data-astro-cid-iwfqfkjb]{aspect-ratio:16/9;background:var(--screen);box-shadow:var(--shadow-screen);border-radius:clamp(10px,1.5vw,20px);position:relative;overflow:hidden}.screen__video[data-astro-cid-iwfqfkjb]{object-fit:cover;width:100%;height:100%}.lb[data-astro-cid-iwfqfkjb]{display:none}@media (prefers-reduced-motion:no-preference){.js .lb[data-astro-cid-iwfqfkjb]{z-index:2;pointer-events:none;height:12.8%;animation:lb-open 1.3s var(--push) .65s both;background:#000;justify-content:center;align-items:flex-end;display:flex;position:absolute;left:0;right:0}.js .lb--top[data-astro-cid-iwfqfkjb]{transform-origin:top;padding-bottom:6px;top:0}.js .lb--bottom[data-astro-cid-iwfqfkjb]{transform-origin:bottom;bottom:0}.lb[data-astro-cid-iwfqfkjb] .label[data-astro-cid-iwfqfkjb]{color:#ffffff8c;font-size:.625rem;animation:.5s .45s both lb-fade}}@keyframes lb-open{to{transform:scaleY(0)}}@keyframes lb-fade{to{opacity:0}}.vf[data-astro-cid-iwfqfkjb]{aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 1px 2px #00000080);border:0 solid #fffc;width:clamp(16px,2.6vw,38px);position:absolute}.vf--tl[data-astro-cid-iwfqfkjb]{border-top-width:2px;border-left-width:2px;border-top-left-radius:6px;top:clamp(10px,1.6vw,22px);left:clamp(10px,1.6vw,22px)}.vf--tr[data-astro-cid-iwfqfkjb]{border-top-width:2px;border-right-width:2px;border-top-right-radius:6px;top:clamp(10px,1.6vw,22px);right:clamp(10px,1.6vw,22px)}.vf--bl[data-astro-cid-iwfqfkjb]{border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:6px;bottom:clamp(10px,1.6vw,22px);left:clamp(10px,1.6vw,22px)}.vf--br[data-astro-cid-iwfqfkjb]{border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:6px;bottom:clamp(10px,1.6vw,22px);right:clamp(10px,1.6vw,22px)}.screen__osd[data-astro-cid-iwfqfkjb]{color:#fff;text-shadow:0 1px 3px #0009;pointer-events:none;align-items:center;gap:14px;font-size:clamp(.625rem,.55rem + .3vw,.75rem);display:flex;position:absolute;top:clamp(14px,2.2vw,30px);left:clamp(34px,5vw,72px)}@media (width<=560px){.screen__osd[data-astro-cid-iwfqfkjb] .tc[data-astro-cid-iwfqfkjb]{display:none}.screen__toggle[data-astro-cid-iwfqfkjb]{min-height:32px;padding:4px 12px 4px 10px;font-size:.75rem}}.osd-rec[data-astro-cid-iwfqfkjb]{align-items:center;gap:7px;display:inline-flex}.screen__toggle[data-astro-cid-iwfqfkjb]{backdrop-filter:blur(10px);color:#fff;cursor:pointer;background:#0a0a0c9e;border:1px solid #ffffff38;border-radius:999px;align-items:center;gap:8px;min-height:36px;padding:6px 14px 6px 12px;font-size:.8125rem;font-weight:600;display:inline-flex;position:absolute;bottom:clamp(12px,2vw,28px);right:clamp(12px,2vw,28px)}.screen__toggle[data-astro-cid-iwfqfkjb]:hover{background:#0a0a0cd1}.screen__toggle[data-astro-cid-iwfqfkjb] .i-play[data-astro-cid-iwfqfkjb],.screen__toggle[data-astro-cid-iwfqfkjb][data-state=paused] .i-pause[data-astro-cid-iwfqfkjb]{display:none}.screen__toggle[data-astro-cid-iwfqfkjb][data-state=paused] .i-play[data-astro-cid-iwfqfkjb]{display:block}.hero[data-astro-cid-i3irphx7]{isolation:isolate;padding-top:clamp(24px,3.4vw,44px);padding-bottom:clamp(24px,3vw,40px);position:relative;overflow:clip}.hero[data-astro-cid-i3irphx7]:after{content:"";z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%, transparent 55%, var(--vignette));position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 55%,#0000);mask-image:linear-gradient(#000 55%,#0000)}.hero__leak-a[data-astro-cid-i3irphx7]{aspect-ratio:1;z-index:-1;width:min(1100px,120vw);top:-38%;right:-22%}.hero__leak-b[data-astro-cid-i3irphx7]{aspect-ratio:1;z-index:-1;width:min(900px,110vw);top:18%;left:-38%}.hero__inner[data-astro-cid-i3irphx7]{position:relative}.hero__credit[data-astro-cid-i3irphx7]{color:var(--ink-3);border-bottom:1px solid var(--line);justify-content:space-between;gap:16px;margin-bottom:clamp(20px,2.6vw,34px);padding-bottom:18px;display:flex}.hero__credit-b[data-astro-cid-i3irphx7]{color:var(--ink-2)}.hero__title[data-astro-cid-i3irphx7]{margin-left:-.04em}.hero__line[data-astro-cid-i3irphx7]{white-space:nowrap;margin-block:-.05em;padding-block:.05em;display:block;overflow:hidden}.hero__line[data-astro-cid-i3irphx7]>span[data-astro-cid-i3irphx7]{animation:hero-rise 1.05s var(--spring) both;display:block}.hero__line[data-astro-cid-i3irphx7]+.hero__line[data-astro-cid-i3irphx7]>span[data-astro-cid-i3irphx7]{animation-delay:.12s}.hero__line--amber[data-astro-cid-i3irphx7]{color:var(--amber-display)}@keyframes hero-rise{0%{transform:translateY(104%)}}.hero__deck[data-astro-cid-i3irphx7]{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start;gap:clamp(20px,4vw,64px);margin-top:clamp(24px,3.4vw,44px);display:grid}.hero__tagline[data-astro-cid-i3irphx7]{letter-spacing:-.02em;text-wrap:balance;animation:fade-up .9s .35s var(--spring) both;font-size:clamp(1.6rem,1.1rem + 2.1vw,2.9rem);font-weight:650;line-height:1.08}.hero__pay[data-astro-cid-i3irphx7]{color:var(--amber-display);white-space:nowrap}.hero__copy[data-astro-cid-i3irphx7]{animation:fade-up .9s .45s var(--spring) both}@keyframes fade-up{0%{opacity:0;transform:translateY(18px)}}.hero__cta[data-astro-cid-i3irphx7]{flex-wrap:wrap;gap:12px;margin-top:26px;display:flex}.hero__fine[data-astro-cid-i3irphx7]{margin-top:14px}.hero__stage[data-astro-cid-i3irphx7]{margin-top:clamp(36px,4.4vw,60px);position:relative}.billing[data-astro-cid-i3irphx7]{text-align:center;max-width:980px;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);text-wrap:balance;margin:clamp(28px,4vw,44px) auto 0;font-size:clamp(1rem,.9rem + .45vw,1.3rem);font-weight:600;line-height:1.25}.billing[data-astro-cid-i3irphx7] .b-sm[data-astro-cid-i3irphx7]{letter-spacing:.12em;vertical-align:.18em;font-size:.68em}.billing[data-astro-cid-i3irphx7] .b-lg[data-astro-cid-i3irphx7]{color:var(--ink-2);font-weight:750}.billing[data-astro-cid-i3irphx7] .b-dot[data-astro-cid-i3irphx7]{color:var(--amber-ink)}@media (width<=860px){.hero__deck[data-astro-cid-i3irphx7]{grid-template-columns:1fr}}@media (width<=520px){.hero__credit-a[data-astro-cid-i3irphx7]{display:none}.hero__cta[data-astro-cid-i3irphx7] .btn[data-astro-cid-i3irphx7]{flex:100%}}.cut__head[data-astro-cid-mdddk47j]{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:clamp(24px,5vw,72px);margin-top:clamp(28px,4vw,48px);display:grid}.cut__side[data-astro-cid-mdddk47j]{align-items:center;gap:24px;display:flex}@media (width<=860px){.cut__head[data-astro-cid-mdddk47j]{grid-template-columns:1fr}}@media (width<=480px){.leader[data-astro-cid-mdddk47j]{display:none!important}}@property --sweep{syntax:"<angle>";inherits:false;initial-value:0deg}.leader[data-astro-cid-mdddk47j]{aspect-ratio:1;background:var(--stage-3);border:1px solid var(--line-strong);border-radius:50%;flex:none;place-items:center;width:112px;display:grid;position:relative;overflow:hidden}.leader__sweep[data-astro-cid-mdddk47j]{background:conic-gradient(from 0deg, color-mix(in srgb, var(--ink) 22%, transparent) var(--sweep), transparent 0);position:absolute;inset:0}.leader__ring[data-astro-cid-mdddk47j]{border:1.5px solid var(--line-strong);box-shadow:inset 0 0 0 7px var(--stage-3), inset 0 0 0 8.5px var(--line-strong);border-radius:50%;position:absolute;inset:12px}.leader__cross[data-astro-cid-mdddk47j]{background:linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 100% no-repeat, linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat;position:absolute;inset:0}.leader__n[data-astro-cid-mdddk47j]{font-family:var(--font-display);color:var(--ink);opacity:0;grid-area:1/1;font-size:3.2rem;font-weight:900;line-height:1;position:relative}.leader__n[data-astro-cid-mdddk47j]:first-of-type{opacity:1}@media (prefers-reduced-motion:no-preference){.leader__sweep[data-astro-cid-mdddk47j]{animation:1s linear infinite leader-sweep}.leader__n[data-astro-cid-mdddk47j]{opacity:0;animation:3s step-end infinite leader-n;animation-delay:calc((var(--n) - 3) * 1s)}}@keyframes leader-sweep{to{--sweep:360deg}}@keyframes leader-n{0%{opacity:1}33.333%{opacity:0}}.compare[data-astro-cid-mdddk47j]{margin-top:clamp(32px,5vw,64px)}.compare__stage[data-astro-cid-mdddk47j]{aspect-ratio:16/9;background:var(--screen);box-shadow:var(--shadow-screen);touch-action:pan-y;border-radius:clamp(10px,1.5vw,20px);position:relative;overflow:hidden}.compare__video[data-astro-cid-mdddk47j]{object-fit:cover;width:100%;height:100%;position:absolute;inset:0}.compare__after[data-astro-cid-mdddk47j]{clip-path:inset(0 0 0 var(--pos))}.compare__line[data-astro-cid-mdddk47j]{top:0;bottom:0;left:var(--pos);background:var(--amber);pointer-events:none;width:2px;margin-left:-1px;position:absolute;box-shadow:0 0 24px #ffb13b99}.compare__knob[data-astro-cid-mdddk47j]{background:var(--amber);width:48px;height:48px;color:var(--on-amber);border-radius:50%;place-items:center;margin:-24px 0 0 -24px;display:grid;position:absolute;top:50%;left:50%;box-shadow:0 8px 30px #00000073}.compare__stage[data-astro-cid-mdddk47j]:has(.compare__range:focus-visible) .compare__knob[data-astro-cid-mdddk47j]{outline-offset:3px;outline:3px solid #fff}.compare__tag[data-astro-cid-mdddk47j]{color:#fff;pointer-events:none;background:#0a0a0cb3;border-radius:8px;padding:6px 10px;font-size:clamp(.625rem,.55rem + .3vw,.75rem);position:absolute;top:clamp(10px,2vw,22px)}.compare__tag--before[data-astro-cid-mdddk47j]{left:clamp(10px,2vw,22px)}.compare__tag--after[data-astro-cid-mdddk47j]{background:var(--amber);color:var(--on-amber);right:clamp(10px,2vw,22px)}.compare__range[data-astro-cid-mdddk47j]{opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;width:100%;height:100%;margin:0;position:absolute;inset:0}.compare__range[data-astro-cid-mdddk47j]::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:100vh}.compare__range[data-astro-cid-mdddk47j]::-moz-range-thumb{border:0;width:56px;height:100vh}.compare__bar[data-astro-cid-mdddk47j]{align-items:center;gap:18px;margin-top:16px;display:flex}.compare__bar[data-astro-cid-mdddk47j] .btn[data-astro-cid-mdddk47j]{flex:none}.compare__bar[data-astro-cid-mdddk47j] .i-play[data-astro-cid-mdddk47j],.compare__bar[data-astro-cid-mdddk47j] [data-astro-cid-mdddk47j][data-state=paused] .i-pause[data-astro-cid-mdddk47j]{display:none}.compare__bar[data-astro-cid-mdddk47j] [data-astro-cid-mdddk47j][data-state=paused] .i-play[data-astro-cid-mdddk47j]{display:block}@media (width<=560px){.compare__bar[data-astro-cid-mdddk47j]{flex-direction:column;align-items:flex-start}}.scene[data-astro-cid-bog6myad]{padding-block:clamp(56px,7.5vw,112px)}.scene[data-astro-cid-bog6myad]+.scene{border-top:1px solid var(--line)}.scene__grid[data-astro-cid-bog6myad]{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);align-items:center;gap:clamp(28px,5vw,80px);margin-top:clamp(26px,3.5vw,44px);display:grid}.scene--reverse[data-astro-cid-bog6myad] .scene__text[data-astro-cid-bog6myad]{order:2}.scene__body[data-astro-cid-bog6myad]{color:var(--ink-2);gap:16px;max-width:34em;margin-top:clamp(18px,2.4vw,28px);display:grid}.scene__body[data-astro-cid-bog6myad] .chips{flex-wrap:wrap;gap:8px;margin-top:6px;display:flex}.scene__body[data-astro-cid-bog6myad] .note{border-left:2px solid var(--amber);padding-left:14px;font-size:.9375rem}@media (width<=900px){.scene__grid[data-astro-cid-bog6myad]{grid-template-columns:1fr}.scene--reverse[data-astro-cid-bog6myad] .scene__text[data-astro-cid-bog6myad]{order:0}}.tracks[data-astro-cid-xrd5hpcw]{--lane-h:clamp(30px, 3.4vw, 40px);--name-w:clamp(66px, 8vw, 92px);border-radius:var(--radius-lg);border:1px solid var(--line);background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 4%, transparent), transparent 40%), var(--stage-2);box-shadow:var(--shadow-card);padding:clamp(14px,2vw,22px);position:relative;overflow:hidden}.tracks__head[data-astro-cid-xrd5hpcw]{color:var(--ink-2);border-bottom:1px solid var(--line);align-items:center;gap:16px;margin-bottom:12px;padding-bottom:12px;display:flex}.tracks__rec[data-astro-cid-xrd5hpcw]{color:var(--tally-ink);align-items:center;gap:8px;display:inline-flex}.tracks__fmt[data-astro-cid-xrd5hpcw]{margin-left:auto}.tracks__body[data-astro-cid-xrd5hpcw]{gap:6px;display:grid;position:relative}.lane[data-astro-cid-xrd5hpcw]{grid-template-columns:var(--name-w) 1fr;height:var(--lane-h);align-items:center;display:grid}.lane__name[data-astro-cid-xrd5hpcw]{color:var(--ink-3);font-size:.6875rem}.lane__clip[data-astro-cid-xrd5hpcw]{clip-path:inset(0 round 8px);border-radius:8px;height:100%;position:relative;overflow:hidden}.clip-video[data-astro-cid-xrd5hpcw]{background:repeating-linear-gradient(90deg,#0000002e 0 1px,#0000 1px 44px),linear-gradient(90deg,#ffb13b,#ff8a3b 45%,#ff5a3b)}.clip-cam[data-astro-cid-xrd5hpcw]{background:repeating-linear-gradient(90deg,#0003 0 1px,#0000 1px 44px),linear-gradient(90deg,#6d5bd0,#8d6be0)}.clip-wave[data-astro-cid-xrd5hpcw],.clip-path[data-astro-cid-xrd5hpcw],.clip-marks[data-astro-cid-xrd5hpcw]{background:var(--stage-3);border:1px solid var(--line)}.clip-wave[data-astro-cid-xrd5hpcw] svg[data-astro-cid-xrd5hpcw],.clip-path[data-astro-cid-xrd5hpcw] svg[data-astro-cid-xrd5hpcw]{width:100%;height:100%;padding:4px 6px}.clip-wave[data-astro-cid-xrd5hpcw] rect[data-astro-cid-xrd5hpcw]{fill:#4fd1a5}.clip-wave--sys[data-astro-cid-xrd5hpcw] rect[data-astro-cid-xrd5hpcw]{fill:#5fb3ff}.clip-path[data-astro-cid-xrd5hpcw]{color:var(--amber-ink)}.clip-marks[data-astro-cid-xrd5hpcw] i[data-astro-cid-xrd5hpcw]{border:2px solid var(--amber-ink);border-radius:50%;width:12px;height:12px;margin:-6px 0 0 -6px;position:absolute;top:50%}.clip-keys[data-astro-cid-xrd5hpcw] b[data-astro-cid-xrd5hpcw]{border:1px solid var(--line-strong);background:var(--stage-4);font:500 .6875rem / 1.4 var(--font-sans);color:var(--ink);white-space:nowrap;border-radius:6px;padding:2px 7px;position:absolute;top:50%;transform:translateY(-50%)}.tracks__playhead[data-astro-cid-xrd5hpcw]{top:-6px;bottom:-6px;left:var(--name-w);border-left:2px solid var(--tally);filter:drop-shadow(0 0 6px var(--tally));pointer-events:none;position:absolute;right:0}.tracks__foot[data-astro-cid-xrd5hpcw]{color:var(--ink-3);text-align:right;margin-top:14px;font-size:.6875rem}@media (prefers-reduced-motion:no-preference){.lane__clip[data-astro-cid-xrd5hpcw]{animation:7s linear -4.2s infinite take-write}.tracks__playhead[data-astro-cid-xrd5hpcw]{animation:7s linear -4.2s infinite take-head}}@keyframes take-write{0%{clip-path:inset(0 100% 0 0 round 8px)}86%,to{clip-path:inset(0 round 8px)}}@keyframes take-head{0%{opacity:1;transform:translate(0)}86%{opacity:1;transform:translate(100%)}92%,to{opacity:0;transform:translate(100%)}}.pin[data-astro-cid-3iqjw475]{position:relative}.pin__bg[data-astro-cid-3iqjw475]{aspect-ratio:16/10;border-radius:var(--radius-lg);box-shadow:var(--shadow-screen);background:radial-gradient(120% 90% at 0 0,#ffcf7a 0%,#0000 55%),radial-gradient(90% 90% at 100% 100%,#7b4dff 0%,#0000 60%),linear-gradient(135deg,#ffa646,#ff5e62 55%,#8f4dff);padding:7% 8%;position:relative;overflow:hidden}.pin__frame[data-astro-cid-3iqjw475]{background:#f6f4ef;border-radius:12px;height:100%;position:relative;overflow:hidden;box-shadow:0 30px 60px -20px #280a288c,0 0 0 1px #fff6}.pin__canvas[data-astro-cid-3iqjw475]{transform-origin:60% 74%;position:absolute;inset:0}.pin__canvas[data-astro-cid-3iqjw475]>[data-astro-cid-3iqjw475]{position:absolute}.pin__bar[data-astro-cid-3iqjw475]{background:#ebe8e1;border-bottom:1px solid #dedad1;align-items:center;gap:1.4%;height:11%;padding-left:2.6%;display:flex;top:0;left:0;right:0}.pin__bar[data-astro-cid-3iqjw475] i[data-astro-cid-3iqjw475]{aspect-ratio:1;background:#d2cdc3;border-radius:50%;width:2.2%}.pin__bar[data-astro-cid-3iqjw475] span[data-astro-cid-3iqjw475]{background:#f8f6f1;border-radius:99px;width:46%;height:42%;margin-left:6%}.pin__side[data-astro-cid-3iqjw475]{background:#efece5;border-right:1px solid #e2ded5;align-content:start;gap:7%;width:20%;padding:4% 3%;display:grid;top:11%;bottom:0;left:0}.pin__side[data-astro-cid-3iqjw475] b[data-astro-cid-3iqjw475]{background:#d9d4ca;border-radius:4px;height:7px;display:block}.pin__side[data-astro-cid-3iqjw475] b[data-astro-cid-3iqjw475]:first-child{background:#ffb13b;width:70%}.pin__h[data-astro-cid-3iqjw475]{background:#2a2730;border-radius:6px;width:34%;height:6%;top:19%;left:26%}.pin__p[data-astro-cid-3iqjw475]{background:#cfcac0;border-radius:4px;width:60%;height:3.2%;top:29%;left:26%}.pin__p--2[data-astro-cid-3iqjw475]{width:44%;top:35%}.pin__card[data-astro-cid-3iqjw475]{background:#fff;border-radius:8px;width:21%;height:19%;top:44%;box-shadow:0 6px 16px -8px #00000040}.pin__card--1[data-astro-cid-3iqjw475]{left:26%}.pin__card--2[data-astro-cid-3iqjw475]{left:49.5%}.pin__card--3[data-astro-cid-3iqjw475]{left:73%}.pin__card--2[data-astro-cid-3iqjw475]:after{content:"";background:#ffd796;border-radius:5px;height:28%;position:absolute;inset:22% 18% auto}.pin__field[data-astro-cid-3iqjw475]{background:#fff;border:1.5px solid #d4cfc5;border-radius:7px;align-items:center;gap:2px;width:40%;height:9%;padding-left:3%;display:flex;top:70%;left:26%}.pin__typed[data-astro-cid-3iqjw475]{background:repeating-linear-gradient(90deg,#3a3640 0 7%,#0000 7% 9%);border-radius:3px;width:64%;height:34%}.pin__caret[data-astro-cid-3iqjw475]{background:#3a3640;width:1.5px;height:46%}.pin__btn[data-astro-cid-3iqjw475]{background:#ffb13b;border-radius:7px;width:17%;height:9%;top:70%;left:70%;box-shadow:0 6px 14px -6px #ff8c00cc}.pin__ripple[data-astro-cid-3iqjw475]{aspect-ratio:1;opacity:0;border:2px solid #ffb13b;border-radius:50%;width:9%;margin:-4.5% 0 0 -4.5%}.pin__ripple--1[data-astro-cid-3iqjw475]{top:74.5%;left:46%}.pin__ripple--2[data-astro-cid-3iqjw475]{top:74.5%;left:78.5%}.pin__cursor[data-astro-cid-3iqjw475]{pointer-events:none;inset:0;transform:translate(46%,74.5%)}.pin__cursor[data-astro-cid-3iqjw475] svg[data-astro-cid-3iqjw475]{filter:drop-shadow(0 2px 2px #0000004d);width:4.4%;height:auto;margin:-.6% 0 0 -1%}.pin__hud[data-astro-cid-3iqjw475]{background:var(--stage-3);border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap;box-shadow:var(--shadow-card);border-radius:999px;align-items:center;gap:14px;padding:8px 14px;font-size:.6875rem;display:flex;position:absolute;bottom:-18px;left:50%;transform:translate(-50%)}.pin__z[data-astro-cid-3iqjw475]{color:var(--amber-ink);display:inline-grid}.pin__z[data-astro-cid-3iqjw475]>span[data-astro-cid-3iqjw475]{grid-area:1/1}.pin__z2[data-astro-cid-3iqjw475]{opacity:0}.pin__spring[data-astro-cid-3iqjw475]{color:var(--ink-3)}@media (prefers-reduced-motion:reduce){.pin__canvas[data-astro-cid-3iqjw475]{transform:scale(1.6)}.pin__z1[data-astro-cid-3iqjw475]{opacity:0}.pin__z2[data-astro-cid-3iqjw475]{opacity:1}}@media (prefers-reduced-motion:no-preference){.pin__canvas[data-astro-cid-3iqjw475]{animation:8s infinite pin-zoom}.pin__cursor[data-astro-cid-3iqjw475]{animation:8s infinite pin-cursor}.pin__ripple--1[data-astro-cid-3iqjw475]{animation:8s infinite pin-ripple-1}.pin__ripple--2[data-astro-cid-3iqjw475]{animation:8s infinite pin-ripple-2}.pin__typed[data-astro-cid-3iqjw475]{animation:8s infinite pin-type}.pin__caret[data-astro-cid-3iqjw475]{animation:1s steps(2,jump-none) infinite blink}.pin__z1[data-astro-cid-3iqjw475]{animation:8s infinite pin-z1}.pin__z2[data-astro-cid-3iqjw475]{animation:8s infinite pin-z2}.pin__canvas[data-astro-cid-3iqjw475],.pin__cursor[data-astro-cid-3iqjw475],.pin__ripple--1[data-astro-cid-3iqjw475],.pin__ripple--2[data-astro-cid-3iqjw475],.pin__typed[data-astro-cid-3iqjw475],.pin__z1[data-astro-cid-3iqjw475],.pin__z2[data-astro-cid-3iqjw475]{animation-delay:-3.4s}}@keyframes pin-zoom{0%,17%{animation-timing-function:cubic-bezier(.3,1.32,.5,1);transform:scale(1)}33%{transform:scale(1.9)}66%{animation-timing-function:cubic-bezier(.6,0,.3,1);transform:scale(1.9)}83%,to{transform:scale(1)}}@keyframes pin-cursor{0%{opacity:0;animation-timing-function:cubic-bezier(.45,0,.25,1);transform:translate(34%,26%)}3%{opacity:1}15%,54%{animation-timing-function:cubic-bezier(.45,0,.25,1);transform:translate(46%,74.5%)}62%,84%{opacity:1;transform:translate(78.5%,74.5%)}92%,to{opacity:0;transform:translate(78.5%,74.5%)}}@keyframes pin-ripple-1{0%,15%{opacity:0;transform:scale(.3)}16%{opacity:1}25%,to{opacity:0;transform:scale(1.8)}}@keyframes pin-ripple-2{0%,62%{opacity:0;transform:scale(.3)}63%{opacity:1}72%,to{opacity:0;transform:scale(1.8)}}@keyframes pin-type{0%,34%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(9,end)}52%,to{clip-path:inset(0)}}@keyframes pin-z1{0%,24%{opacity:1}25%,74%{opacity:0}75%,to{opacity:1}}@keyframes pin-z2{0%,24%{opacity:0}25%,74%{opacity:1}75%,to{opacity:0}}.glide[data-astro-cid-so3jyahd]{aspect-ratio:16/9;border-radius:var(--radius-lg);border:1px solid var(--line);background:radial-gradient(80% 70% at 85% 15%, var(--amber-soft), transparent 70%), var(--stage-2);box-shadow:var(--shadow-card);color:var(--line-strong);position:relative;overflow:hidden}.glide__svg[data-astro-cid-so3jyahd]{width:100%;height:100%;position:absolute;inset:0}.glide__raw[data-astro-cid-so3jyahd]{fill:none;stroke:var(--ink-3);stroke-width:1.6px;stroke-dasharray:3 5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}.glide__smooth[data-astro-cid-so3jyahd]{fill:none;stroke-width:4px;stroke-linecap:round}.glide__ripple[data-astro-cid-so3jyahd]{fill:none;stroke:#ffb13b;stroke-width:2.5px;opacity:0;transform-box:fill-box;transform-origin:50%}.glide__tag[data-astro-cid-so3jyahd]{white-space:nowrap;border-radius:6px;padding:4px 8px;font-size:.6875rem;position:absolute}.glide__tag--raw[data-astro-cid-so3jyahd]{color:var(--ink-2);background:var(--stage-3);border:1px solid var(--line);top:62%;left:6%}.glide__tag--smooth[data-astro-cid-so3jyahd]{background:var(--amber);color:var(--on-amber);top:36%;right:6%}.glide__cur[data-astro-cid-so3jyahd]{pointer-events:none;position:absolute;inset:0}.glide__cur[data-astro-cid-so3jyahd] svg[data-astro-cid-so3jyahd]{width:4.6%;height:auto;margin:-.5% 0 0 -.9%}.glide__cur--raw[data-astro-cid-so3jyahd]{color:var(--ink-3);opacity:.7;transform:translate(10.94%,81.11%)}.glide__cur--raw[data-astro-cid-so3jyahd] svg[data-astro-cid-so3jyahd]{width:3.4%}.glide__cur--smooth[data-astro-cid-so3jyahd]{filter:drop-shadow(0 4px 6px #00000059);transform:translate(89.69%,25.56%)}@media (prefers-reduced-motion:no-preference){.glide__cur--smooth[data-astro-cid-so3jyahd]{animation:6s cubic-bezier(.45,.05,.3,1) -2.4s infinite glide-smooth,6s linear -2.4s infinite glide-idle}.glide__cur--raw[data-astro-cid-so3jyahd]{animation:6s cubic-bezier(.45,.05,.3,1) -2.4s infinite glide-raw,6s linear -2.4s infinite glide-idle-raw}.glide__ripple[data-astro-cid-so3jyahd]{animation:6s ease-out -2.4s infinite glide-ripple}.glide__ripple--2[data-astro-cid-so3jyahd]{animation-delay:-2.22s}}@keyframes glide-idle{0%{opacity:0}4%,84%{opacity:1}92%,to{opacity:0}}@keyframes glide-idle-raw{0%{opacity:0}4%,66%{opacity:.7}74%,to{opacity:0}}@keyframes glide-ripple{0%,64%{opacity:0;transform:scale(.2)}65%{opacity:1}80%,to{opacity:0;transform:scale(2.2)}}.keys[data-astro-cid-zpzzkohy]{position:relative}.keys__screen[data-astro-cid-zpzzkohy]{aspect-ratio:16/10;border-radius:var(--radius-lg);box-shadow:var(--shadow-screen);background:radial-gradient(90% 80% at 15% 0,#5fb3ff59,#0000 60%),radial-gradient(90% 90% at 100% 100%,#ffb13b59,#0000 60%),#17151c;place-items:center;display:grid;position:relative;overflow:hidden}.keys__form[data-astro-cid-zpzzkohy]{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:14px;gap:10px;width:min(70%,360px);padding:22px;display:grid;transform:translateY(-14%)}.keys__label[data-astro-cid-zpzzkohy]{color:#f4f1eabf;font-size:.8125rem;font-weight:500}.keys__field[data-astro-cid-zpzzkohy]{background:#00000059;border:1px solid #ffffff29;border-radius:10px;align-items:center;gap:6px;height:44px;padding:0 14px;display:flex}.keys__field[data-astro-cid-zpzzkohy] i[data-astro-cid-zpzzkohy]{background:#f4f1ea;border-radius:50%;width:9px;height:9px}.keys__caret[data-astro-cid-zpzzkohy]{background:#ffb13b;width:2px;height:20px}.keys__overlay[data-astro-cid-zpzzkohy]{display:grid;position:absolute;bottom:9%;left:50%;transform:translate(-50%)}.keys__combo[data-astro-cid-zpzzkohy]{backdrop-filter:blur(8px);background:#0a0a0cc7;border:1px solid #ffffff24;border-radius:16px;grid-area:1/1;justify-content:center;gap:8px;padding:10px 12px;display:flex}.keys__combo--b[data-astro-cid-zpzzkohy]{opacity:0}kbd[data-astro-cid-zpzzkohy]{color:#f4f1ea;min-width:46px;height:46px;font:600 1.05rem / 1 var(--font-sans);background:linear-gradient(#2c2a31,#1d1c21);border:1px solid #ffffff29;border-radius:10px;place-items:center;padding:0 12px;display:inline-grid;box-shadow:inset 0 -3px #00000073,0 4px 10px #00000059}@media (width<=560px){.keys__screen[data-astro-cid-zpzzkohy]{aspect-ratio:4/3.3}.keys__form[data-astro-cid-zpzzkohy]{width:78%;padding:16px;transform:translateY(-22%)}.keys__overlay[data-astro-cid-zpzzkohy]{bottom:7%}kbd[data-astro-cid-zpzzkohy]{min-width:38px;height:38px;padding:0 9px;font-size:.95rem}}.keys__legend[data-astro-cid-zpzzkohy]{color:var(--ink-2);justify-content:center;gap:18px;margin-top:16px;font-size:.6875rem;display:flex}.keys__state[data-astro-cid-zpzzkohy]{align-items:center;gap:8px;display:inline-flex}.keys__state[data-astro-cid-zpzzkohy] i[data-astro-cid-zpzzkohy]{background:var(--amber);border-radius:50%;width:9px;height:9px}.keys__state--off[data-astro-cid-zpzzkohy] i[data-astro-cid-zpzzkohy]{border:1.5px solid var(--ink-3);background:0 0}@media (prefers-reduced-motion:no-preference){.keys__combo--a[data-astro-cid-zpzzkohy]{animation:9s -1.4s infinite keys-a}.keys__combo--b[data-astro-cid-zpzzkohy]{animation:9s -1.4s infinite keys-b}.keys__combo[data-astro-cid-zpzzkohy] kbd[data-astro-cid-zpzzkohy]{animation:9s -1.4s infinite backwards keys-pop}.keys__combo--a[data-astro-cid-zpzzkohy] kbd[data-astro-cid-zpzzkohy]:nth-child(2),.keys__combo--b[data-astro-cid-zpzzkohy] kbd[data-astro-cid-zpzzkohy]:nth-child(2){animation-delay:-1.28s}.keys__combo--a[data-astro-cid-zpzzkohy] kbd[data-astro-cid-zpzzkohy]:nth-child(3),.keys__combo--b[data-astro-cid-zpzzkohy] kbd[data-astro-cid-zpzzkohy]:nth-child(3){animation-delay:-1.16s}.keys__combo--b[data-astro-cid-zpzzkohy] kbd[data-astro-cid-zpzzkohy]{animation-name:keys-pop-b}.keys__field[data-astro-cid-zpzzkohy] i[data-astro-cid-zpzzkohy]{animation:9s infinite backwards keys-dot;animation-delay:calc(var(--d) * .16s - 1.4s)}.keys__caret[data-astro-cid-zpzzkohy]{animation:1s steps(2,jump-none) infinite blink}.keys__state--on[data-astro-cid-zpzzkohy]{animation:9s -1.4s infinite keys-on}.keys__state--off[data-astro-cid-zpzzkohy]{animation:9s -1.4s infinite keys-off}}@keyframes keys-a{0%,30%{opacity:1}33%,to{opacity:0}}@keyframes keys-b{0%,64%{opacity:0}67%,94%{opacity:1}97%,to{opacity:0}}@keyframes keys-pop{0%{animation-timing-function:cubic-bezier(.3,1.6,.5,1);transform:scale(.6)}5%,to{transform:scale(1)}}@keyframes keys-pop-b{0%,65%{animation-timing-function:cubic-bezier(.3,1.6,.5,1);transform:scale(.6)}70%,to{transform:scale(1)}}@keyframes keys-dot{0%,35%{opacity:0;transform:scale(.4)}37%,95%{opacity:1;transform:scale(1)}98%,to{opacity:0}}@keyframes keys-on{0%,30%,66%,94%{opacity:1}33%,63%,97%,to{opacity:.35}}@keyframes keys-off{0%,32%{opacity:.35}35%,62%{opacity:1}65%,to{opacity:.35}}.sheet-head[data-astro-cid-clmaqmgc]{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:end;gap:24px 48px;margin-top:clamp(26px,3.5vw,44px);display:grid}@media (width<=860px){.sheet-head[data-astro-cid-clmaqmgc]{grid-template-columns:1fr}}.sheet[data-astro-cid-clmaqmgc]{--ink:#f4f1ea;--ink-2:#bdb6aa;--ink-3:#9a9388;--line:#f4f1ea1f;--line-strong:#f4f1ea42;--amber-ink:#ffb13b;--stage:#0b0a0d;--stage-2:#131216;--stage-3:#1b1a1f;--stage-4:#26252b;background:var(--film);color:var(--ink);box-shadow:var(--shadow-screen);border-radius:18px;margin-top:clamp(32px,5vw,60px);padding:46px clamp(12px,2vw,26px);position:relative}.sheet[data-astro-cid-clmaqmgc]:before,.sheet[data-astro-cid-clmaqmgc]:after{content:"";background:repeating-linear-gradient(90deg, var(--sprocket) 0 14px, transparent 14px 30px);opacity:.9;border-radius:2px;height:12px;position:absolute;left:14px;right:14px}.sheet[data-astro-cid-clmaqmgc]:before{top:12px}.sheet[data-astro-cid-clmaqmgc]:after{bottom:12px}.sheet__edge[data-astro-cid-clmaqmgc]{font-family:var(--font-mono);letter-spacing:.22em;text-transform:uppercase;color:#d39a3e;white-space:nowrap;max-width:calc(100% - 48px);font-size:.625rem;position:absolute;top:26px;left:24px;overflow:hidden}.sheet__edge--bottom[data-astro-cid-clmaqmgc]{inset:auto 24px 26px auto}.sheet__grid[data-astro-cid-clmaqmgc]{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;display:grid}.frame[data-astro-cid-clmaqmgc]{background:var(--stage-2);border:1px solid var(--line);color:var(--ink-2);border-radius:10px;flex-direction:column;grid-column:span 6;padding:clamp(16px,2vw,24px);display:flex;position:relative}.frame--edit[data-astro-cid-clmaqmgc]{grid-column:span 7}.frame--captions[data-astro-cid-clmaqmgc]{grid-column:span 5}.frame--look[data-astro-cid-clmaqmgc]{grid-column:span 7}.frame--print[data-astro-cid-clmaqmgc]{grid-column:span 5}.frame--rig[data-astro-cid-clmaqmgc]{grid-column:span 12}.frame__no[data-astro-cid-clmaqmgc]{color:var(--ink-3);align-items:center;gap:10px;font-size:.6875rem;display:flex}.frame__no[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc]{color:var(--amber-ink)}.frame__art[data-astro-cid-clmaqmgc]{margin:16px 0 20px}.frame__title[data-astro-cid-clmaqmgc]{font-family:var(--font-display);text-transform:uppercase;color:var(--ink);margin-bottom:10px;font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:800;line-height:.98}.frame[data-astro-cid-clmaqmgc] p[data-astro-cid-clmaqmgc]:not(.frame__no){font-size:.96875rem}@media (width<=1000px){.frame[data-astro-cid-clmaqmgc],.frame--edit[data-astro-cid-clmaqmgc],.frame--captions[data-astro-cid-clmaqmgc],.frame--look[data-astro-cid-clmaqmgc],.frame--print[data-astro-cid-clmaqmgc]{grid-column:span 6}}@media (width<=720px){.sheet__grid[data-astro-cid-clmaqmgc]>.frame[data-astro-cid-clmaqmgc]{grid-column:1/-1}}.tl[data-astro-cid-clmaqmgc]{background:var(--stage);border:1px solid var(--line);border-radius:10px;gap:8px;padding:12px;display:grid;position:relative;overflow:hidden}.tl__ruler[data-astro-cid-clmaqmgc]{background:repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 10%) bottom / 100% 6px no-repeat, repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 2%) bottom / 100% 3px no-repeat;height:12px}.tl__lane[data-astro-cid-clmaqmgc]{gap:4px;height:44px;display:flex;position:relative}.tl__seg[data-astro-cid-clmaqmgc]{background:repeating-linear-gradient(90deg,#0003 0 1px,#0000 1px 36px),linear-gradient(#5b6cff,#4555e0);border-radius:7px;position:relative}.tl__seg--a[data-astro-cid-clmaqmgc]{flex:3.2}.tl__seg--b[data-astro-cid-clmaqmgc]{background:repeating-linear-gradient(-45deg,#ffffff1f 0 6px,#0000 6px 12px),linear-gradient(#5b6cff,#4555e0);flex:2.2;place-items:center;display:grid}.tl__seg--b[data-astro-cid-clmaqmgc] em[data-astro-cid-clmaqmgc]{font:600 .75rem/1 var(--font-sans);color:#fff;background:#00000059;border-radius:6px;padding:3px 7px;font-style:normal}.tl__seg--c[data-astro-cid-clmaqmgc]{flex:2.6}.tl__trim[data-astro-cid-clmaqmgc]{background:#ffb13b;border-radius:7px 0 0 7px;width:9px;position:absolute;top:0;bottom:0;left:0}.tl__trim--r[data-astro-cid-clmaqmgc]{border-radius:0 7px 7px 0;left:auto;right:0}.tl__cut[data-astro-cid-clmaqmgc]{border:1.5px dashed var(--line-strong);font:500 .6875rem/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);border-radius:7px;flex:.9;place-items:center;display:grid}.tl__lane--zoom[data-astro-cid-clmaqmgc]{height:30px}@media (width<=560px){.tl__long[data-astro-cid-clmaqmgc]{display:none}.tl__cut[data-astro-cid-clmaqmgc]{letter-spacing:.04em;font-size:.5625rem}}.tl__zoom[data-astro-cid-clmaqmgc]{color:#ffcd80;font:500 .6875rem/1 var(--font-mono);letter-spacing:.06em;white-space:nowrap;background:#ffb13b33;border:1px solid #ffb13b;border-radius:7px;place-items:center;display:grid;position:absolute;top:0;bottom:0;overflow:hidden}.tl__zoom--manual[data-astro-cid-clmaqmgc]{border-style:dashed}.tl__head[data-astro-cid-clmaqmgc]{pointer-events:none;border-left:2px solid #ff453a;position:absolute;inset:6px 12px}@media (prefers-reduced-motion:no-preference){.tl__head[data-astro-cid-clmaqmgc]{animation:6s linear -2.2s infinite tl-sweep}}@keyframes tl-sweep{0%{transform:translate(0)}to{transform:translate(100%)}}.cap[data-astro-cid-clmaqmgc]{background:radial-gradient(80% 100% at 50% 0%, #5fb3ff29, transparent 70%), var(--stage);border:1px solid var(--line);border-radius:10px;gap:14px;padding:18px;display:grid}.cap__wave[data-astro-cid-clmaqmgc]{width:100%;height:44px}.cap__wave[data-astro-cid-clmaqmgc] rect[data-astro-cid-clmaqmgc]{fill:#5fb3ff;opacity:.85}.cap__line[data-astro-cid-clmaqmgc]{color:#f4f1ea8c;text-align:center;background:#0009;border-radius:10px;justify-self:center;padding:8px 14px;font-size:1.0625rem;font-weight:600}.cap__line[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc]{margin-inline:.12em;display:inline-block}.cap__line[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc]:nth-child(-n+3){color:#fff}@media (prefers-reduced-motion:no-preference){.cap__line[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc]{animation:4.8s infinite backwards cap-word;animation-delay:calc(var(--w) * .45s - 2.4s)}}@keyframes cap-word{0%{color:#f4f1ea80}4%,82%{color:#fff}92%,to{color:#f4f1ea80}}.look[data-astro-cid-clmaqmgc]{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:16px;margin:16px 0 20px;display:grid}.look__stage[data-astro-cid-clmaqmgc]{aspect-ratio:16/10;background:var(--stage);border:1px solid var(--line);border-radius:10px;place-items:center;margin:0;display:grid;overflow:hidden}.look__bg[data-astro-cid-clmaqmgc]{--w:94%;--h:84.6%;width:var(--w);height:var(--h);transition:width .8s var(--spring), height .8s var(--spring), background .4s ease;background:linear-gradient(135deg,#ffa646,#ff5e62 55%,#8f4dff);border-radius:8px;place-items:center;display:grid}.look__shot[data-astro-cid-clmaqmgc]{background:#f6f4ef;border-radius:8px;align-content:start;gap:8%;width:78%;max-width:92%;height:72%;padding:9% 10%;display:grid;box-shadow:0 16px 30px -12px #0000008c}.look__shot[data-astro-cid-clmaqmgc] i[data-astro-cid-clmaqmgc]{background:#d6d0c5;border-radius:4px;height:7px;display:block}.look__shot[data-astro-cid-clmaqmgc] i[data-astro-cid-clmaqmgc]:first-child{background:#2a2730;width:55%}.look__shot[data-astro-cid-clmaqmgc] i[data-astro-cid-clmaqmgc]:last-child{width:70%}.look[data-astro-cid-clmaqmgc]:has(input[value="9-16"]:checked) .look__bg[data-astro-cid-clmaqmgc]{--w:30.2%;--h:86%}.look[data-astro-cid-clmaqmgc]:has(input[value="1-1"]:checked) .look__bg[data-astro-cid-clmaqmgc]{--w:53.75%;--h:86%}.look[data-astro-cid-clmaqmgc]:has(input[value="4-5"]:checked) .look__bg[data-astro-cid-clmaqmgc]{--w:43%;--h:86%}.look[data-astro-cid-clmaqmgc]:has(input[value=wallpaper]:checked) .look__bg[data-astro-cid-clmaqmgc]{background:radial-gradient(120% 60% at 50% 120%,#1d3b5c 40%,#0000 41%),radial-gradient(140% 70% at 20% 110%,#2d5f84 45%,#0000 46%),radial-gradient(160% 80% at 80% 100%,#e9895a 45%,#0000 46%),linear-gradient(#ffcf8a,#f08a5d)}.look[data-astro-cid-clmaqmgc]:has(input[value=blur]:checked) .look__bg[data-astro-cid-clmaqmgc]{background:radial-gradient(40% 50% at 25% 30%,#ff7850e6,#0000 70%),radial-gradient(45% 55% at 75% 70%,#785affd9,#0000 70%),radial-gradient(35% 45% at 70% 20%,#50c8ffb3,#0000 70%),#3a3446}.look[data-astro-cid-clmaqmgc]:has(input[value=solid]:checked) .look__bg[data-astro-cid-clmaqmgc]{background:#ffb13b}.look__controls[data-astro-cid-clmaqmgc]{gap:14px;display:grid}.look__group[data-astro-cid-clmaqmgc]{border:0;flex-wrap:wrap;gap:6px;margin:0;padding:0;display:flex}.look__group[data-astro-cid-clmaqmgc] legend[data-astro-cid-clmaqmgc]{color:var(--ink-3);margin-bottom:8px;padding:0;font-size:.6875rem}.look__opt[data-astro-cid-clmaqmgc]{position:relative}.look__opt[data-astro-cid-clmaqmgc] input[data-astro-cid-clmaqmgc]{opacity:0;cursor:pointer;margin:0;position:absolute;inset:0}.look__opt[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc]{border:1px solid var(--line-strong);min-height:36px;color:var(--ink-2);border-radius:999px;place-items:center;padding:6px 12px;font-size:.8125rem;font-weight:600;transition:background .2s,color .2s;display:inline-grid}.look__opt[data-astro-cid-clmaqmgc] input[data-astro-cid-clmaqmgc]:checked+span[data-astro-cid-clmaqmgc]{background:var(--ink);border-color:var(--ink);color:#0b0a0d}.look__opt[data-astro-cid-clmaqmgc] input[data-astro-cid-clmaqmgc]:focus-visible+span[data-astro-cid-clmaqmgc]{outline-offset:2px;outline:2px solid #ffb13b}.look__opt[data-astro-cid-clmaqmgc]:hover span[data-astro-cid-clmaqmgc]{border-color:var(--ink-3)}@media (width<=1100px){.look[data-astro-cid-clmaqmgc]{grid-template-columns:1fr}}.print[data-astro-cid-clmaqmgc]{background:var(--stage);border:1px solid var(--line);border-radius:10px;gap:14px;padding:18px;display:grid}.print__formats[data-astro-cid-clmaqmgc]{flex-wrap:wrap;gap:6px;display:flex}.print__formats[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc],.print__presets[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc]{border:1px solid var(--line-strong);color:var(--ink-2);border-radius:8px;padding:6px 11px;font-size:.8125rem;font-weight:600}.print__formats[data-astro-cid-clmaqmgc] .is-on[data-astro-cid-clmaqmgc],.print__presets[data-astro-cid-clmaqmgc] .is-on[data-astro-cid-clmaqmgc]{color:#140d02;background:#ffb13b;border-color:#ffb13b}.print__presets[data-astro-cid-clmaqmgc]{gap:6px;font-size:.6875rem;display:flex}.print__presets[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc]{font-family:var(--font-mono);font-size:.6875rem;font-weight:500}.print__bar[data-astro-cid-clmaqmgc]{background:var(--stage-4);border-radius:99px;height:8px;overflow:hidden}.print__bar[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc]{transform-origin:0;background:linear-gradient(90deg,#ffb13b,#ff7a3b);border-radius:99px;width:100%;height:100%;display:block;transform:scaleX(.72)}@property --pct{syntax:"<integer>";inherits:false;initial-value:72}.print__meta[data-astro-cid-clmaqmgc]{color:var(--ink-3);justify-content:space-between;gap:10px;font-size:.6875rem;display:flex}.print__pct[data-astro-cid-clmaqmgc]{counter-reset:pct var(--pct);color:var(--ink)}.print__pct[data-astro-cid-clmaqmgc]:after{content:counter(pct) "%"}.print__cancel[data-astro-cid-clmaqmgc]{text-decoration:underline}@media (prefers-reduced-motion:no-preference){.print__bar[data-astro-cid-clmaqmgc] span[data-astro-cid-clmaqmgc]{animation:5s cubic-bezier(.3,0,.6,1) -3s infinite print-bar}.print__pct[data-astro-cid-clmaqmgc]{animation:5s cubic-bezier(.3,0,.6,1) -3s infinite print-pct}}@keyframes print-bar{0%{transform:scaleX(0)}85%,to{transform:scaleX(1)}}@keyframes print-pct{0%{--pct:0}85%,to{--pct:100}}.rig[data-astro-cid-clmaqmgc]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:18px 40px;margin-top:14px;display:grid}.rig__specs[data-astro-cid-clmaqmgc]{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;display:grid}.rig__specs[data-astro-cid-clmaqmgc] div[data-astro-cid-clmaqmgc]{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:14px}.rig__specs[data-astro-cid-clmaqmgc] dt[data-astro-cid-clmaqmgc]{color:var(--ink-3);font-size:.6875rem}.rig__specs[data-astro-cid-clmaqmgc] dd[data-astro-cid-clmaqmgc]{font-family:var(--font-display);text-transform:uppercase;color:var(--ink);margin-top:6px;font-size:1.35rem;font-weight:800;line-height:1}@media (width<=1000px){.rig[data-astro-cid-clmaqmgc]{grid-template-columns:1fr}.rig__specs[data-astro-cid-clmaqmgc]{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}.closed[data-astro-cid-gjjrev3e]{border-top:1px solid var(--line);background:radial-gradient(60% 50% at 0 0,#ff453a14,#0000 70%),0 0}.closed__grid[data-astro-cid-gjjrev3e]{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:clamp(32px,6vw,96px);margin-top:clamp(26px,3.5vw,44px);display:grid}.closed__lamp[data-astro-cid-gjjrev3e]{border:1px solid color-mix(in srgb, var(--tally) 55%, transparent);color:var(--tally-ink);background:color-mix(in srgb, var(--tally) 8%, transparent);box-shadow:0 0 40px -10px color-mix(in srgb, var(--tally) 60%, transparent);border-radius:999px;align-items:center;gap:10px;margin-bottom:26px;padding:8px 14px;display:inline-flex}.closed__claims[data-astro-cid-gjjrev3e]{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;display:grid}.closed__claims[data-astro-cid-gjjrev3e] li[data-astro-cid-gjjrev3e]{border-top:2px solid var(--ink);padding-top:16px}.closed__claim[data-astro-cid-gjjrev3e]{font-family:var(--font-display);text-transform:uppercase;font-size:clamp(1.7rem,2.6vw,2.3rem);font-weight:780;line-height:1}.closed__claims[data-astro-cid-gjjrev3e] p[data-astro-cid-gjjrev3e]{color:var(--ink-2);margin-top:10px;font-size:.96875rem}.callsheet[data-astro-cid-gjjrev3e]{border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--stage-2);margin-top:clamp(48px,7vw,88px);padding:clamp(20px,3vw,36px)}.callsheet__head[data-astro-cid-gjjrev3e]{border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding-bottom:18px;display:flex}.callsheet__title[data-astro-cid-gjjrev3e]{font-family:var(--font-display);text-transform:uppercase;font-size:1.8rem;font-weight:780;line-height:1}.callsheet__list[data-astro-cid-gjjrev3e]{display:grid}.callsheet__list[data-astro-cid-gjjrev3e] li[data-astro-cid-gjjrev3e]{border-bottom:1px solid var(--line);grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:18px 0;display:grid}.callsheet__no[data-astro-cid-gjjrev3e]{color:var(--amber-ink);font-size:.875rem}.callsheet__what[data-astro-cid-gjjrev3e]{font-size:1.0625rem;font-weight:650}.callsheet__foot[data-astro-cid-gjjrev3e]{margin-top:18px}@media (width<=900px){.closed__grid[data-astro-cid-gjjrev3e]{grid-template-columns:1fr}}@media (width<=560px){.closed__claims[data-astro-cid-gjjrev3e]{grid-template-columns:1fr}.callsheet__list[data-astro-cid-gjjrev3e] li[data-astro-cid-gjjrev3e]{grid-template-columns:auto minmax(0,1fr)}.callsheet__list[data-astro-cid-gjjrev3e] .chip[data-astro-cid-gjjrev3e]{grid-column:2;justify-self:start}}.box[data-astro-cid-gowq7fjp]{border-top:1px solid var(--line)}.box__grid[data-astro-cid-gowq7fjp]{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start;gap:clamp(32px,6vw,88px);margin-top:clamp(26px,3.5vw,44px);display:grid}.box__facts[data-astro-cid-gowq7fjp]{color:var(--ink-2);gap:12px;margin-top:28px;font-size:.96875rem;display:grid}.box__facts[data-astro-cid-gowq7fjp] li[data-astro-cid-gowq7fjp]{padding-left:18px;position:relative}.box__facts[data-astro-cid-gowq7fjp] li[data-astro-cid-gowq7fjp]:before{content:"";background:var(--ink-3);border-radius:50%;width:7px;height:7px;position:absolute;top:.7em;left:0}.box__facts[data-astro-cid-gowq7fjp] strong[data-astro-cid-gowq7fjp]{color:var(--ink)}.box__facts[data-astro-cid-gowq7fjp] sup[data-astro-cid-gowq7fjp]{margin-left:1px;font-size:.7em}.box__facts[data-astro-cid-gowq7fjp] sup[data-astro-cid-gowq7fjp] a[data-astro-cid-gowq7fjp]{padding:0 2px;text-decoration:none}.ledger[data-astro-cid-gowq7fjp]{border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--viz-surface);box-shadow:var(--shadow-card);padding:clamp(18px,2.6vw,32px)}.ledger__head[data-astro-cid-gowq7fjp]{gap:12px;margin-bottom:18px;display:grid}.ledger__title[data-astro-cid-gowq7fjp]{font-size:1.0625rem;font-weight:650}.ledger__legend[data-astro-cid-gowq7fjp]{color:var(--ink-2);flex-wrap:wrap;gap:8px 18px;font-size:.875rem;display:flex}.ledger__legend[data-astro-cid-gowq7fjp] li[data-astro-cid-gowq7fjp]{align-items:center;gap:8px;display:inline-flex}.sw[data-astro-cid-gowq7fjp]{border-radius:0 3px 3px 0;width:14px;height:10px}.sw--accent[data-astro-cid-gowq7fjp]{background:var(--viz-accent)}.sw--muted[data-astro-cid-gowq7fjp]{background:var(--viz-muted)}.ledger__table[data-astro-cid-gowq7fjp]{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;display:block}.ledger__table[data-astro-cid-gowq7fjp] tbody[data-astro-cid-gowq7fjp]{gap:6px;display:grid}.group[data-astro-cid-gowq7fjp]{border-top:1px solid var(--line);gap:6px;padding:12px 0 14px;display:grid}.group__label[data-astro-cid-gowq7fjp]{text-align:left;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding-bottom:4px;font-size:.75rem;font-weight:500;display:block}.group__cell[data-astro-cid-gowq7fjp]{align-items:center;gap:10px;min-height:26px;display:flex}.bar[data-astro-cid-gowq7fjp]{width:calc((100% - 10.5em) * var(--v));border-radius:0 4px 4px 0;flex:none;min-width:4px;height:18px}.bar--accent[data-astro-cid-gowq7fjp]{background:var(--viz-accent)}.bar--muted[data-astro-cid-gowq7fjp]{background:var(--viz-muted)}.val[data-astro-cid-gowq7fjp]{color:var(--ink);white-space:nowrap;font-weight:650}.who[data-astro-cid-gowq7fjp]{color:var(--ink-3);white-space:nowrap;font-size:.8125rem}.group[data-astro-cid-gowq7fjp]:hover .val[data-astro-cid-gowq7fjp]{color:var(--amber-ink)}.ledger__note[data-astro-cid-gowq7fjp]{margin-top:16px}.sources[data-astro-cid-gowq7fjp]{flex-wrap:wrap;gap:4px 22px;margin:clamp(32px,4vw,48px) 0 0;padding-left:1.4em;display:flex}.sources[data-astro-cid-gowq7fjp] li[data-astro-cid-gowq7fjp]{padding-left:2px}.sources[data-astro-cid-gowq7fjp] li[data-astro-cid-gowq7fjp]::marker{color:var(--ink-3)}.sources__note[data-astro-cid-gowq7fjp]{max-width:60em;margin-top:8px}@media (width<=900px){.box__grid[data-astro-cid-gowq7fjp]{grid-template-columns:1fr}}.pricing[data-astro-cid-tl27rjbg]{border-top:1px solid var(--line)}.pricing__head[data-astro-cid-tl27rjbg]{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end;gap:24px 48px;margin-top:clamp(26px,3.5vw,44px);display:grid}.pricing__ticket[data-astro-cid-tl27rjbg]{margin-top:clamp(32px,5vw,64px)}@media (width<=860px){.pricing__head[data-astro-cid-tl27rjbg]{grid-template-columns:1fr}}.faq[data-astro-cid-ajsgapk5]{border-top:1px solid var(--line)}.faq__grid[data-astro-cid-ajsgapk5]{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:clamp(32px,6vw,96px);display:grid}.faq__intro[data-astro-cid-ajsgapk5]{position:sticky;top:100px}.faq__list[data-astro-cid-ajsgapk5]{border-top:1px solid var(--line-strong)}.qa[data-astro-cid-ajsgapk5]{border-bottom:1px solid var(--line-strong)}.qa[data-astro-cid-ajsgapk5] summary[data-astro-cid-ajsgapk5]{cursor:pointer;border-radius:6px;align-items:baseline;gap:18px;padding:22px 48px 22px 0;font-size:clamp(1.05rem,1rem + .3vw,1.2rem);font-weight:600;line-height:1.35;list-style:none;display:flex;position:relative}.qa[data-astro-cid-ajsgapk5] summary[data-astro-cid-ajsgapk5]::-webkit-details-marker{display:none}.qa[data-astro-cid-ajsgapk5] summary[data-astro-cid-ajsgapk5]:after{content:"";background:linear-gradient(var(--ink), var(--ink)) center / 16px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 16px no-repeat;width:16px;height:16px;transition:transform .5s var(--spring);margin-top:-8px;position:absolute;top:50%;right:6px}.qa[data-astro-cid-ajsgapk5][open] summary[data-astro-cid-ajsgapk5]:after{transform:rotate(135deg)}.qa[data-astro-cid-ajsgapk5] summary[data-astro-cid-ajsgapk5]:hover{color:var(--amber-ink)}.qa__no[data-astro-cid-ajsgapk5]{color:var(--amber-ink);flex:none;font-size:.75rem}.qa__a[data-astro-cid-ajsgapk5]{color:var(--ink-2);padding:0 48px 24px 38px}.qa__reqs[data-astro-cid-ajsgapk5]{gap:6px;padding-left:1.1em;display:grid}.qa__reqs[data-astro-cid-ajsgapk5] strong[data-astro-cid-ajsgapk5]{color:var(--ink)}@media (width<=900px){.faq__grid[data-astro-cid-ajsgapk5]{grid-template-columns:1fr}.faq__intro[data-astro-cid-ajsgapk5]{position:static}}@media (width<=480px){.qa__a[data-astro-cid-ajsgapk5]{padding:0 8px 22px 0}}.wrapup[data-astro-cid-svka6dhd]{isolation:isolate;text-align:center;border-top:1px solid var(--line);padding-block:clamp(96px,14vw,200px);position:relative;overflow:clip}.wrapup__leak[data-astro-cid-svka6dhd]{aspect-ratio:1;z-index:-1;width:min(1100px,130vw);margin:calc(min(1100px,130vw)/-2) 0 0 calc(min(1100px,130vw)/-2);top:50%;left:50%}.wrapup__kicker[data-astro-cid-svka6dhd]{color:var(--ink-3)}.wrapup__title[data-astro-cid-svka6dhd]{margin-top:18px}.wrapup__title[data-astro-cid-svka6dhd] .line[data-astro-cid-svka6dhd]>span[data-astro-cid-svka6dhd]{white-space:nowrap}.wrapup__tagline[data-astro-cid-svka6dhd]{letter-spacing:-.02em;margin-top:clamp(18px,3vw,32px);font-size:clamp(1.5rem,1.1rem + 2vw,2.6rem);font-weight:650}.wrapup__cta[data-astro-cid-svka6dhd]{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px;display:flex}.wrapup[data-astro-cid-svka6dhd] .fine[data-astro-cid-svka6dhd]{margin-top:16px}@media (width<=520px){.wrapup__cta[data-astro-cid-svka6dhd] .btn[data-astro-cid-svka6dhd]{flex:100%}}
+.ticket[data-astro-cid-oaf5dr2c]{--notch:18px;background:var(--stage-3);border:1px solid var(--line-strong);box-shadow:var(--shadow-card);border-radius:20px;grid-template-columns:minmax(0,1fr) clamp(120px,18%,190px);display:grid;position:relative;overflow:hidden}.ticket[data-astro-cid-oaf5dr2c]:before{content:"";border-radius:inherit;background:radial-gradient(80% 60% at 0% 0%, var(--amber-soft), transparent 70%);pointer-events:none;position:absolute;inset:0}.ticket__main[data-astro-cid-oaf5dr2c]{padding:clamp(22px,3.4vw,44px);position:relative}.ticket__kicker[data-astro-cid-oaf5dr2c]{border-bottom:1px dashed var(--line-strong);color:var(--ink-2);justify-content:space-between;gap:12px;padding-bottom:14px;display:flex}.ticket__cols[data-astro-cid-oaf5dr2c]{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,56px);display:grid}.ticket--compact[data-astro-cid-oaf5dr2c] .ticket__cols[data-astro-cid-oaf5dr2c]{grid-template-columns:1fr;gap:0}.ticket__incl[data-astro-cid-oaf5dr2c]{color:var(--ink-3);margin-top:26px}.ticket__right[data-astro-cid-oaf5dr2c] .ticket__list[data-astro-cid-oaf5dr2c]{margin-top:14px}.ticket--compact[data-astro-cid-oaf5dr2c] .ticket__incl[data-astro-cid-oaf5dr2c]{display:none}.ticket--compact[data-astro-cid-oaf5dr2c] .ticket__right[data-astro-cid-oaf5dr2c] .ticket__list[data-astro-cid-oaf5dr2c]{margin-top:22px}@media (width<=900px){.ticket__cols[data-astro-cid-oaf5dr2c]{grid-template-columns:1fr;gap:0}}.ticket__price[data-astro-cid-oaf5dr2c]{align-items:flex-end;gap:16px;margin-top:22px;display:flex}.ticket__amount[data-astro-cid-oaf5dr2c]{font-family:var(--font-display);letter-spacing:-.01em;font-size:clamp(5rem,10vw,8.5rem);font-weight:900;line-height:.8}.ticket--compact[data-astro-cid-oaf5dr2c] .ticket__amount[data-astro-cid-oaf5dr2c]{font-size:clamp(4.4rem,7vw,6.4rem)}.ticket__was[data-astro-cid-oaf5dr2c]{gap:8px;padding-bottom:6px;display:grid}.ticket__was[data-astro-cid-oaf5dr2c] .strike[data-astro-cid-oaf5dr2c]{font-family:var(--font-display);color:var(--ink-2);justify-self:start;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;line-height:1;text-decoration:none;position:relative}.ticket__was[data-astro-cid-oaf5dr2c] .strike[data-astro-cid-oaf5dr2c]:after{content:"";background:var(--tally);border-radius:2px;height:3px;position:absolute;top:46%;left:-6%;right:-6%;transform:rotate(-12deg)}.ticket__launch[data-astro-cid-oaf5dr2c]{background:var(--tally-strong);color:#fff;border-radius:6px;justify-self:start;padding:4px 8px;font-size:.6875rem;display:inline-block}.ticket__terms[data-astro-cid-oaf5dr2c]{color:var(--ink-2);margin-top:16px;font-weight:500}.ticket__list[data-astro-cid-oaf5dr2c]{margin-top:22px}.ticket__actions[data-astro-cid-oaf5dr2c]{flex-wrap:wrap;gap:12px;margin-top:28px;display:flex}.ticket__fine[data-astro-cid-oaf5dr2c]{border-top:1px dashed var(--line-strong);margin-top:24px;padding-top:16px}.ticket__stub[data-astro-cid-oaf5dr2c]:before,.ticket__stub[data-astro-cid-oaf5dr2c]:after{content:"";background:var(--stage);border:1px solid var(--line-strong);border-radius:50%;width:36px;height:36px;position:absolute;left:-19px}.ticket__stub[data-astro-cid-oaf5dr2c]:before{top:-19px}.ticket__stub[data-astro-cid-oaf5dr2c]:after{bottom:-19px}.ticket__stub[data-astro-cid-oaf5dr2c]{border-left:2px dashed var(--line-strong);background:color-mix(in srgb, var(--amber) 9%, transparent);border-radius:0 20px 20px 0;grid-template-rows:1fr auto auto auto;justify-items:center;gap:14px;padding:28px 12px;display:grid;position:relative}.ticket__stub-admit[data-astro-cid-oaf5dr2c]{writing-mode:vertical-rl;font-family:var(--font-display);letter-spacing:.04em;text-transform:uppercase;color:var(--amber-display);align-self:center;font-size:clamp(2.6rem,4vw,3.6rem);font-weight:900;line-height:1;transform:rotate(180deg)}.ticket__stub-no[data-astro-cid-oaf5dr2c],.ticket__stub-row[data-astro-cid-oaf5dr2c]{font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);text-align:center;font-size:.6875rem}.ticket__barcode[data-astro-cid-oaf5dr2c]{background:repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px);opacity:.75;width:76%;height:38px}@media (width<=640px){.ticket[data-astro-cid-oaf5dr2c]{grid-template-columns:1fr}.ticket__stub[data-astro-cid-oaf5dr2c]:before,.ticket__stub[data-astro-cid-oaf5dr2c]:after{top:-19px;bottom:auto}.ticket__stub[data-astro-cid-oaf5dr2c]:before{left:-19px}.ticket__stub[data-astro-cid-oaf5dr2c]:after{left:auto;right:-19px}.ticket__stub[data-astro-cid-oaf5dr2c]{border-left:0;border-top:2px dashed var(--line-strong);border-radius:0 0 20px 20px;grid-template-rows:auto;grid-template-columns:auto 1fr auto;align-items:center;padding:16px 20px}.ticket__stub-admit[data-astro-cid-oaf5dr2c]{writing-mode:horizontal-tb;font-size:1.6rem;transform:none}.ticket__barcode[data-astro-cid-oaf5dr2c]{width:100%;height:28px}.ticket__stub-row[data-astro-cid-oaf5dr2c]{display:none}}
+</style></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/dollyscope-site/">
+      <svg class="brand__mark" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hdr-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232127"></stop>
+      <stop offset="1" stop-color="#09090B"></stop>
+    </linearGradient>
+    <radialGradient id="hdr-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFB13B" stop-opacity="0.3"></stop>
+      <stop offset="1" stop-color="#FFB13B" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="hdr-lens" cx="0.36" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#FFE3A6"></stop>
+      <stop offset="0.42" stop-color="#FFB13B"></stop>
+      <stop offset="1" stop-color="#E5780A"></stop>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#hdr-tile)"></rect>
+  <rect x="5" y="5" width="1014" height="1014" rx="225" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="10"></rect>
+  <circle cx="512" cy="512" r="330" fill="url(#hdr-glow)"></circle>
+  <g fill="none" stroke="#F4F1EA" stroke-width="72" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M224 400V320a96 96 0 0 1 96-96h80"></path>
+    <path d="M400 800h-80a96 96 0 0 1-96-96v-80"></path>
+    <path d="M562 228.4A288 288 0 0 1 562 795.6"></path>
+  </g>
+  <circle cx="512" cy="512" r="160" fill="url(#hdr-lens)"></circle>
+  <ellipse cx="457.6" cy="452.8" rx="46" ry="27" transform="rotate(-40 457.6 452.8)" fill="#FFFFFF" fill-opacity="0.6"></ellipse>
+  <circle cx="697.1" cy="291.4" r="54" fill="#111014"></circle>
+  <circle cx="697.1" cy="291.4" r="42" fill="#FF453A"></circle>
+</svg>
+      <span class="brand__name">Dollyscope</span><span class="visually-hidden">, home</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/dollyscope-site/#scenes">
+            Features
+          </a><a href="/dollyscope-site/#pricing">
+            Pricing
+          </a><a href="/dollyscope-site/#faq">
+            FAQ
+          </a><a href="/dollyscope-site/changelog/">
+            Changelog
+          </a>
+    </nav>
+    <div class="header-actions">
+      <button class="lights" type="button" data-theme-toggle aria-pressed="false" title="House lights">
+  <span class="visually-hidden">Light theme</span>
+  <svg class="lights__sun" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.2" fill="currentColor"></circle>
+    <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path>
+    </g>
+  </svg>
+  <svg class="lights__moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z" fill="currentColor"></path>
+  </svg>
+</button>
+      <a class="btn btn--sm header-download" href="/dollyscope-site/download/">Download</a>
+      <a class="btn btn--sm btn--primary header-buy" href="/dollyscope-site/buy/">Buy $59</a>
+      <details class="menu" data-menu>
+        <summary aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        </summary>
+        <nav class="menu__panel" aria-label="Menu">
+          <a href="/dollyscope-site/#scenes">Features</a><a href="/dollyscope-site/#pricing">Pricing</a><a href="/dollyscope-site/#faq">FAQ</a><a href="/dollyscope-site/changelog/">Changelog</a>
+          <a href="/dollyscope-site/download/">Download</a>
+          <a href="/dollyscope-site/recover/">Lost your key?</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+    <main id="main" tabindex="-1">
+      
+  
+  <section class="hero" aria-labelledby="hero-title" data-astro-cid-i3irphx7>
+  <div class="leak leak--amber hero__leak-a" aria-hidden="true" data-astro-cid-i3irphx7></div>
+  <div class="leak leak--red hero__leak-b" aria-hidden="true" data-astro-cid-i3irphx7></div>
+
+  <div class="wrap hero__inner" data-astro-cid-i3irphx7>
+    <div class="hero__credit label" aria-hidden="true" data-astro-cid-i3irphx7>
+      <span class="hero__credit-a" data-astro-cid-i3irphx7>Dollyscope presents</span>
+      <span class="hero__credit-b" data-astro-cid-i3irphx7>A pay-once production</span>
+    </div>
+
+    <h1 id="hero-title" class="display display--xl hero__title" data-astro-cid-i3irphx7>
+      <span class="hero__line" data-astro-cid-i3irphx7><span data-astro-cid-i3irphx7>Hit record.</span></span>
+      <span class="hero__line hero__line--amber" data-astro-cid-i3irphx7><span data-astro-cid-i3irphx7>We’ll direct.</span></span>
+    </h1>
+
+    <div class="hero__deck" data-astro-cid-i3irphx7>
+      <p class="hero__tagline" data-astro-cid-i3irphx7>Windows, Mac and Linux. <span class="hero__pay" data-astro-cid-i3irphx7>Pay once.</span></p>
+      <div class="hero__copy" data-astro-cid-i3irphx7>
+        <p class="lede" data-astro-cid-i3irphx7>
+          Dollyscope records your screen and edits it like a pro, on its own. It pushes in on your clicks and typing,
+          glides your cursor and frames every shot. Everything stays editable after you stop recording.
+        </p>
+        <div class="hero__cta" data-astro-cid-i3irphx7>
+          <a class="btn btn--primary btn--lg" href="/dollyscope-site/download/" data-astro-cid-i3irphx7>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" data-astro-cid-i3irphx7><path d="M9 2.5v9m0 0L5.2 7.7M9 11.5l3.8-3.8M3 15.5h12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-i3irphx7></path></svg>
+            Download free trial
+          </a>
+          <a class="btn btn--lg" href="/dollyscope-site/buy/" data-astro-cid-i3irphx7>
+            Buy for $59
+            <s class="strike" data-astro-cid-i3irphx7><span class="visually-hidden" data-astro-cid-i3irphx7>regular price </span>$89</s>
+          </a>
+        </div>
+        <p class="fine hero__fine" data-astro-cid-i3irphx7>14-day full-featured trial · No account · One-time launch price</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero__stage" data-astro-cid-i3irphx7>
+    <figure class="screen push" data-video-group data-astro-cid-iwfqfkjb>
+  <div class="screen__frame" data-astro-cid-iwfqfkjb>
+    <video class="screen__video" id="hero-video" autoplay muted loop playsinline preload="none" poster="/dollyscope-site/media/hero-poster.jpg" width="1600" height="900" data-src="/dollyscope-site/media/hero.mp4" data-eager aria-describedby="hero-desc" data-astro-cid-iwfqfkjb>
+      <track kind="captions" src="/dollyscope-site/media/hero.vtt" srclang="en" label="English (described)" data-astro-cid-iwfqfkjb>
+    </video>
+    
+          <span class="lb lb--top" aria-hidden="true" data-astro-cid-iwfqfkjb><span class="label" data-astro-cid-iwfqfkjb>Scope 2.39 : 1</span></span>
+          <span class="lb lb--bottom" aria-hidden="true" data-astro-cid-iwfqfkjb></span>
+        
+    <span class="vf vf--tl" aria-hidden="true" data-astro-cid-iwfqfkjb></span>
+    <span class="vf vf--tr" aria-hidden="true" data-astro-cid-iwfqfkjb></span>
+    <span class="vf vf--bl" aria-hidden="true" data-astro-cid-iwfqfkjb></span>
+    <span class="vf vf--br" aria-hidden="true" data-astro-cid-iwfqfkjb></span>
+    <div class="screen__osd label" aria-hidden="true" data-astro-cid-iwfqfkjb>
+      <span class="osd-rec" data-astro-cid-iwfqfkjb><span class="rec-dot rec-dot--blink" data-astro-cid-iwfqfkjb></span>Rec</span>
+      <span class="tc" data-astro-cid-iwfqfkjb></span>
+    </div>
+    <button type="button" class="screen__toggle" data-video-toggle aria-controls="hero-video" data-astro-cid-iwfqfkjb>
+      <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" data-astro-cid-iwfqfkjb><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" data-astro-cid-iwfqfkjb></path></svg>
+      <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" data-astro-cid-iwfqfkjb><path d="M3.5 2.2v9.6L11.8 7z" fill="currentColor" data-astro-cid-iwfqfkjb></path></svg>
+      <span data-label data-astro-cid-iwfqfkjb>Pause</span><span class="visually-hidden" data-astro-cid-iwfqfkjb> demo video</span>
+    </button>
+  </div>
+  <figcaption id="hero-desc" class="visually-hidden" data-astro-cid-iwfqfkjb>Silent demo. A screen recording finished by Dollyscope: the frame pushes in toward each click and eases back out, the cursor glides smoothly, and the recording sits on a soft gradient background with padding, rounded corners and a shadow.</figcaption>
+  <noscript><p class="fine" style="margin-top:12px" data-astro-cid-iwfqfkjb><a href="/dollyscope-site/media/hero.mp4" data-astro-cid-iwfqfkjb>Watch the demo video (MP4)</a></p></noscript>
+</figure>
+    <p class="billing" data-astro-cid-i3irphx7>
+      <span class="b-sm" data-astro-cid-i3irphx7>Dollyscope</span> <span class="b-sm" data-astro-cid-i3irphx7>presents</span>
+      <span class="b-lg" data-astro-cid-i3irphx7>a pay-once production</span>
+      <span class="b-sm" data-astro-cid-i3irphx7>starring</span>
+      <span class="b-lg" data-astro-cid-i3irphx7>auto-zoom</span> <span class="b-dot" data-astro-cid-i3irphx7>·</span> <span class="b-lg" data-astro-cid-i3irphx7>cursor glide</span>
+      <span class="b-dot" data-astro-cid-i3irphx7>·</span> <span class="b-lg" data-astro-cid-i3irphx7>click ripples</span>
+      <span class="b-sm" data-astro-cid-i3irphx7>with</span> keystroke overlay · on-device captions · 4K at 60 fps · MP4 · GIF
+      <span class="b-sm" data-astro-cid-i3irphx7>filmed on</span> <span class="b-lg" data-astro-cid-i3irphx7>Windows · macOS · Linux</span>
+      <span class="b-sm" data-astro-cid-i3irphx7>no account · no telemetry · no subscription</span>
+    </p>
+  </div>
+</section>
+  <section class="section cut" id="before-after" aria-labelledby="cut-title" data-astro-cid-mdddk47j>
+  <div class="wrap" data-astro-cid-mdddk47j>
+    <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 01</span>
+  <span class="slate__title">The cut</span>
+  <span class="slate__rule"></span>
+  <span class="slate__tc">Take 1 / Print</span>
+</div>
+    <div class="cut__head" data-astro-cid-mdddk47j>
+      <div class="cq" data-astro-cid-mdddk47j>
+      <h2 id="cut-title" class="display display--fit lines" style="--fit:17;--fit-max:7.25rem" data-astro-cid-mdddk47j>
+        <span class="line" data-astro-cid-mdddk47j><span data-astro-cid-mdddk47j>Raw take in.</span></span>
+        <span class="line" style="--i:1" data-astro-cid-mdddk47j><span class="amber" data-astro-cid-mdddk47j>Final cut out.</span></span>
+      </h2>
+      </div>
+      <div class="cut__side" data-astro-cid-mdddk47j>
+        <div class="leader" aria-hidden="true" data-loop data-astro-cid-mdddk47j>
+          <span class="leader__sweep" data-astro-cid-mdddk47j></span>
+          <span class="leader__ring" data-astro-cid-mdddk47j></span>
+          <span class="leader__cross" data-astro-cid-mdddk47j></span>
+          <span class="leader__n" style="--n:0" data-astro-cid-mdddk47j>3</span>
+          <span class="leader__n" style="--n:1" data-astro-cid-mdddk47j>2</span>
+          <span class="leader__n" style="--n:2" data-astro-cid-mdddk47j>1</span>
+        </div>
+        <p class="lede reveal" data-astro-cid-mdddk47j>
+          The same recording, twice. On the left, what you captured. On the right, what Dollyscope hands back with no
+          editing session in between. Drag the split to compare.
+        </p>
+      </div>
+    </div>
+
+    <figure class="compare reveal" data-compare data-video-group style="--pos:50%" data-astro-cid-mdddk47j>
+      <div class="compare__stage" data-astro-cid-mdddk47j>
+        <video class="compare__video" autoplay muted loop playsinline preload="none" poster="/dollyscope-site/media/before-poster.jpg" width="1600" height="900" data-src="/dollyscope-site/media/before.mp4" aria-describedby="cut-desc" data-astro-cid-mdddk47j>
+          <track kind="captions" src="/dollyscope-site/media/before.vtt" srclang="en" label="English (described)" data-astro-cid-mdddk47j>
+        </video>
+        <video class="compare__video compare__after" autoplay muted loop playsinline preload="none" poster="/dollyscope-site/media/after-poster.jpg" width="1600" height="900" data-src="/dollyscope-site/media/after.mp4" aria-describedby="cut-desc" data-astro-cid-mdddk47j>
+          <track kind="captions" src="/dollyscope-site/media/after.vtt" srclang="en" label="English (described)" data-astro-cid-mdddk47j>
+        </video>
+        <div class="compare__line" aria-hidden="true" data-astro-cid-mdddk47j>
+          <span class="compare__knob" data-astro-cid-mdddk47j>
+            <svg width="22" height="22" viewBox="0 0 22 22" data-astro-cid-mdddk47j><path d="M8 6l-5 5 5 5M14 6l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-mdddk47j></path></svg>
+          </span>
+        </div>
+        <span class="compare__tag compare__tag--before label" aria-hidden="true" data-astro-cid-mdddk47j>Take 1 · Raw</span>
+        <span class="compare__tag compare__tag--after label" aria-hidden="true" data-astro-cid-mdddk47j>Final cut · Dollyscope</span>
+        <input class="compare__range" type="range" min="0" max="100" step="1" value="50" data-compare-range aria-label="Split position between the raw recording (left) and the Dollyscope version (right)" data-astro-cid-mdddk47j>
+      </div>
+      <div class="compare__bar" data-astro-cid-mdddk47j>
+        <button type="button" class="btn btn--sm" data-video-toggle data-astro-cid-mdddk47j>
+          <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" data-astro-cid-mdddk47j><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" data-astro-cid-mdddk47j></path></svg>
+          <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" data-astro-cid-mdddk47j><path d="M3.5 2.2v9.6L11.8 7z" fill="currentColor" data-astro-cid-mdddk47j></path></svg>
+          <span data-label data-astro-cid-mdddk47j>Pause</span><span class="visually-hidden" data-astro-cid-mdddk47j> both clips</span>
+        </button>
+        <figcaption id="cut-desc" class="fine" data-astro-cid-mdddk47j>
+          Silent clips. Left: the raw recording, full-bleed, cursor as captured. Right: the same take after Dollyscope:
+          pushed in on the action, cursor glided, framed on a background with rounded corners and a shadow.
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+  <section class="section scene" id="scenes" aria-labelledby="take-title" data-astro-cid-bog6myad>
+  <div class="wrap" data-astro-cid-bog6myad>
+    <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 02</span>
+  <span class="slate__title">The take</span>
+  <span class="slate__rule"></span>
+  <span class="slate__tc">7 tracks</span>
+</div>
+    <div class="scene__grid" data-astro-cid-bog6myad>
+      <div class="scene__text cq" data-astro-cid-bog6myad>
+        <h2 id="take-title" class="display display--fit lines" style="--fit:15;--fit-max:5.25rem" data-astro-cid-xrd5hpcw>
+    <span class="line" data-astro-cid-xrd5hpcw><span data-astro-cid-xrd5hpcw>Record anything.</span></span>
+    <span class="line" style="--i:1" data-astro-cid-xrd5hpcw><span class="amber" data-astro-cid-xrd5hpcw>Decide later.</span></span>
+  </h2>
+        <div class="scene__body" data-astro-cid-bog6myad>
+          
+  
+  <p data-astro-cid-xrd5hpcw>
+    Full screen, a single window or a region, at 30 or 60 fps and up to 4K, with your microphone and system audio. Add
+    your webcam as a circle or a rounded overlay and drag it wherever it fits.
+  </p>
+  <p data-astro-cid-xrd5hpcw>
+    Your cursor, clicks and keystrokes are recorded as <strong data-astro-cid-xrd5hpcw>separate tracks</strong>, not burned into the pixels. Every
+    effect is applied after you stop recording, and every one of them stays editable.
+  </p>
+  <ul class="chips" role="list" aria-label="Recording options" data-astro-cid-xrd5hpcw>
+    <li class="chip" data-astro-cid-xrd5hpcw>Screen · Window · Region</li>
+    <li class="chip" data-astro-cid-xrd5hpcw>30 / 60 fps</li>
+    <li class="chip" data-astro-cid-xrd5hpcw>Up to 4K</li>
+    <li class="chip" data-astro-cid-xrd5hpcw>Mic + system audio</li>
+    <li class="chip" data-astro-cid-xrd5hpcw>Webcam overlay</li>
+  </ul>
+
+  
+
+        </div>
+      </div>
+      <div class="scene__art reveal" style="--i:1" data-astro-cid-bog6myad>
+        <div class="tracks" data-loop aria-hidden="true" data-astro-cid-xrd5hpcw>
+    <div class="tracks__head label" data-astro-cid-xrd5hpcw>
+      <span class="tracks__rec" data-astro-cid-xrd5hpcw><span class="rec-dot rec-dot--blink" data-astro-cid-xrd5hpcw></span>Rec</span>
+      <span class="tc" data-astro-cid-xrd5hpcw></span>
+      <span class="tracks__fmt" data-astro-cid-xrd5hpcw>60 fps · 4K</span>
+    </div>
+    <div class="tracks__body" data-astro-cid-xrd5hpcw>
+      <div class="lane" data-astro-cid-xrd5hpcw><span class="lane__name label" data-astro-cid-xrd5hpcw>Screen</span><span class="lane__clip clip-video" data-astro-cid-xrd5hpcw></span></div>
+      <div class="lane" data-astro-cid-xrd5hpcw><span class="lane__name label" data-astro-cid-xrd5hpcw>Camera</span><span class="lane__clip clip-cam" data-astro-cid-xrd5hpcw></span></div>
+      <div class="lane" data-astro-cid-xrd5hpcw>
+        <span class="lane__name label" data-astro-cid-xrd5hpcw>Mic</span>
+        <span class="lane__clip clip-wave" data-astro-cid-xrd5hpcw>
+          <svg viewBox="0 0 128 20" preserveAspectRatio="none" data-astro-cid-xrd5hpcw>
+            <rect x="0" y="9.279583045716096" width="1.2" height="1.4408339085678061" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="2" y="1.7625517512046116" width="1.2" height="16.474896497590777" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="4" y="6.795519140763467" width="1.2" height="6.408961718473066" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="6" y="7.4123975866718474" width="1.2" height="5.175204826656304" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="8" y="2.7199669296838023" width="1.2" height="14.560066140632395" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="10" y="4.50853076902872" width="1.2" height="10.98293846194256" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="12" y="6.395237716361256" width="1.2" height="7.209524567277487" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="14" y="2.9543876238124263" width="1.2" height="14.091224752375147" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="16" y="3.2965542119608022" width="1.2" height="13.406891576078396" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="18" y="5.306925204733528" width="1.2" height="9.386149590532945" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="20" y="4.749143574751578" width="1.2" height="10.501712850496844" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="22" y="5.558179954000329" width="1.2" height="8.883640091999341" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="24" y="5.155096931007548" width="1.2" height="9.689806137984904" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="26" y="8.252937418838828" width="1.2" height="3.4941251623223457" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="28" y="7.983003803284083" width="1.2" height="4.033992393431835" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="30" y="7.335597087558806" width="1.2" height="5.328805824882386" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="32" y="7.803279099906981" width="1.2" height="4.393441800186038" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="34" y="9.193925659259145" width="1.2" height="1.6121486814817099" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="36" y="8.45058216064387" width="1.2" height="3.098835678712258" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="38" y="8.822768489808748" width="1.2" height="2.354463020382505" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="40" y="8.449801775259175" width="1.2" height="3.10039644948165" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="42" y="8.485242953286514" width="1.2" height="3.029514093426972" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="44" y="9.12931407369607" width="1.2" height="1.7413718526078603" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="46" y="8.450110116330036" width="1.2" height="3.099779767339929" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="48" y="7.30329057002312" width="1.2" height="5.39341885995376" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="50" y="7.368114331551437" width="1.2" height="5.2637713368971255" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="52" y="7.027393586730971" width="1.2" height="5.945212826538056" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="54" y="6.80899030850105" width="1.2" height="6.382019382997901" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="56" y="4.641432810955759" width="1.2" height="10.717134378088481" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="58" y="3.9320783572643743" width="1.2" height="12.135843285471251" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="60" y="6.803941270917392" width="1.2" height="6.392117458165218" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="62" y="6.8156159291620995" width="1.2" height="6.368768141675801" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="64" y="2.6257279446455026" width="1.2" height="14.748544110708995" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="66" y="6.479250169147438" width="1.2" height="7.041499661705125" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="68" y="7.941632923461775" width="1.2" height="4.11673415307645" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="70" y="6.612566025876624" width="1.2" height="6.774867948246753" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="72" y="5.4271945793346426" width="1.2" height="9.145610841330715" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="74" y="6.667152148470869" width="1.2" height="6.665695703058263" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="76" y="1.2440079404785784" width="1.2" height="17.511984119042843" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="78" y="4.741653218459549" width="1.2" height="10.516693563080903" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="80" y="3.749443398555032" width="1.2" height="12.501113202889936" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="82" y="3.2053390254670235" width="1.2" height="13.589321949065953" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="84" y="8.917850036906247" width="1.2" height="2.1642999261875064" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="86" y="7.8068682863084655" width="1.2" height="4.386263427383069" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="88" y="6.713560630097595" width="1.2" height="6.572878739804811" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="90" y="7.3547006229185925" width="1.2" height="5.290598754162815" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="92" y="8.000207772708286" width="1.2" height="3.9995844545834283" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="94" y="8.82354460815511" width="1.2" height="2.3529107836897807" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="96" y="7.645968607972698" width="1.2" height="4.708062784054604" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="98" y="9.205618416608086" width="1.2" height="1.5887631667838285" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="100" y="8.893946286665694" width="1.2" height="2.2121074266686125" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="102" y="8.965969516344948" width="1.2" height="2.0680609673101022" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="104" y="8.662268156598705" width="1.2" height="2.6754636868025905" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="106" y="8.256580712054685" width="1.2" height="3.486838575890629" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="108" y="8.539725639660817" width="1.2" height="2.920548720678366" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="110" y="8.964046782796055" width="1.2" height="2.071906434407891" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="112" y="8.265772568737" width="1.2" height="3.4684548625259985" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="114" y="8.37533250351904" width="1.2" height="3.24933499296192" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="116" y="7.840484672812352" width="1.2" height="4.319030654375297" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="118" y="7.26649868077307" width="1.2" height="5.46700263845386" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="120" y="7.431898463557866" width="1.2" height="5.1362030728842685" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="122" y="5.909047730167673" width="1.2" height="8.181904539664654" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="124" y="4.9396831503877365" width="1.2" height="10.120633699224527" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="126" y="7.481336745141708" width="1.2" height="5.037326509716584" rx="0.6" data-astro-cid-xrd5hpcw></rect>
+          </svg>
+        </span>
+      </div>
+      <div class="lane" data-astro-cid-xrd5hpcw>
+        <span class="lane__name label" data-astro-cid-xrd5hpcw>System</span>
+        <span class="lane__clip clip-wave clip-wave--sys" data-astro-cid-xrd5hpcw>
+          <svg viewBox="0 0 128 20" preserveAspectRatio="none" data-astro-cid-xrd5hpcw>
+            <rect x="0" y="9.549545517429214" width="1.2" height="0.9009089651415703" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="2" y="7.80911010317465" width="1.2" height="4.381779793650701" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="4" y="8.16405590361632" width="1.2" height="3.671888192767358" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="6" y="6.520021007331353" width="1.2" height="6.959957985337295" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="8" y="8.9941161059551" width="1.2" height="2.0117677880897977" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="10" y="8.7879583800806" width="1.2" height="2.4240832398388017" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="12" y="5.173596300842088" width="1.2" height="9.652807398315824" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="14" y="5.1031878375340725" width="1.2" height="9.793624324931855" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="16" y="5.094673817526059" width="1.2" height="9.810652364947883" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="18" y="5.912543250429651" width="1.2" height="8.174913499140699" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="20" y="8.235886874479183" width="1.2" height="3.528226251041633" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="22" y="5.80793748874847" width="1.2" height="8.38412502250306" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="24" y="6.4250776257845725" width="1.2" height="7.149844748430854" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="26" y="7.2038337644638" width="1.2" height="5.5923324710724005" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="28" y="9.500389031971618" width="1.2" height="0.9992219360567614" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="30" y="9.376201079220447" width="1.2" height="1.2475978415591051" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="32" y="7.850350645573357" width="1.2" height="4.299298708853286" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="34" y="9.281318292838701" width="1.2" height="1.4373634143225962" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="36" y="9.13731602447894" width="1.2" height="1.72536795104212" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="38" y="9.250050042087112" width="1.2" height="1.4998999158257769" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="40" y="8.769213366833675" width="1.2" height="2.461573266332651" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="42" y="9.518876925331343" width="1.2" height="0.9622461493373136" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="44" y="9.450120799821399" width="1.2" height="1.0997584003572016" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="46" y="9.213150864655237" width="1.2" height="1.573698270689528" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="48" y="9.506952597688919" width="1.2" height="0.9860948046221637" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="50" y="9.541785248365033" width="1.2" height="0.9164295032699359" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="52" y="8.852553141033637" width="1.2" height="2.294893717932728" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="54" y="9.026851267767292" width="1.2" height="1.946297464465417" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="56" y="8.11161049191705" width="1.2" height="3.7767790161659" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="58" y="8.90639624449559" width="1.2" height="2.1872075110088196" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="60" y="8.8311722807896" width="1.2" height="2.337655438420799" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="62" y="8.166278136204326" width="1.2" height="3.667443727591348" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="64" y="6.2835841880978585" width="1.2" height="7.432831623804284" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="66" y="6.189926697342409" width="1.2" height="7.620146605315182" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="68" y="5.50827997340238" width="1.2" height="8.98344005319524" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="70" y="8.504629842912486" width="1.2" height="2.990740314175026" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="72" y="9.4559089011344" width="1.2" height="1.0881821977311987" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="74" y="7.747454094333229" width="1.2" height="4.505091811333544" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="76" y="5.452831310994605" width="1.2" height="9.09433737801079" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="78" y="4.899646964601406" width="1.2" height="10.200706070797189" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="80" y="6.183405228277073" width="1.2" height="7.633189543445853" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="82" y="6.420906120083363" width="1.2" height="7.1581877598332735" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="84" y="6.312759658172612" width="1.2" height="7.374480683654776" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="86" y="8.25940741355872" width="1.2" height="3.4811851728825634" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="88" y="8.133127337079241" width="1.2" height="3.73374532584152" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="90" y="8.282710167608395" width="1.2" height="3.4345796647832123" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="92" y="9.546939826462289" width="1.2" height="0.9061203470754217" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="94" y="7.572294327465743" width="1.2" height="4.855411345068514" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="96" y="9.18523654462326" width="1.2" height="1.6295269107534809" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="98" y="9.0817029565366" width="1.2" height="1.8365940869268025" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="100" y="8.848985468308667" width="1.2" height="2.302029063382665" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="102" y="9.477504601975197" width="1.2" height="1.0449907960496054" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="104" y="9.181356600137121" width="1.2" height="1.6372867997257556" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="106" y="9.424636400014927" width="1.2" height="1.1507271999701467" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="108" y="9.139239398784246" width="1.2" height="1.7215212024315056" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="110" y="9.46463729523052" width="1.2" height="1.07072540953896" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="112" y="9.395462406643285" width="1.2" height="1.209075186713432" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="114" y="9.504005072183046" width="1.2" height="0.991989855633906" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="116" y="9.247529672008348" width="1.2" height="1.5049406559833047" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="118" y="9.333617186606288" width="1.2" height="1.332765626787424" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="120" y="9.206623887347886" width="1.2" height="1.5867522253042283" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="122" y="8.23442799573816" width="1.2" height="3.53114400852368" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="124" y="7.374726027278315" width="1.2" height="5.250547945443371" rx="0.6" data-astro-cid-xrd5hpcw></rect><rect x="126" y="9.357097919082202" width="1.2" height="1.2858041618355975" rx="0.6" data-astro-cid-xrd5hpcw></rect>
+          </svg>
+        </span>
+      </div>
+      <div class="lane" data-astro-cid-xrd5hpcw>
+        <span class="lane__name label" data-astro-cid-xrd5hpcw>Cursor</span>
+        <span class="lane__clip clip-path" data-astro-cid-xrd5hpcw>
+          <svg viewBox="0 0 200 20" preserveAspectRatio="none" data-astro-cid-xrd5hpcw>
+            <path d="M0 14 C 20 2, 34 18, 52 9 S 84 3, 104 12 S 140 18, 160 6 S 190 9, 200 11" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" data-astro-cid-xrd5hpcw></path>
+          </svg>
+        </span>
+      </div>
+      <div class="lane" data-astro-cid-xrd5hpcw>
+        <span class="lane__name label" data-astro-cid-xrd5hpcw>Clicks</span>
+        <span class="lane__clip clip-marks" data-astro-cid-xrd5hpcw>
+          <i style="left:9%" data-astro-cid-xrd5hpcw></i><i style="left:23%" data-astro-cid-xrd5hpcw></i><i style="left:31%" data-astro-cid-xrd5hpcw></i><i style="left:52%" data-astro-cid-xrd5hpcw></i><i style="left:66%" data-astro-cid-xrd5hpcw></i><i style="left:81%" data-astro-cid-xrd5hpcw></i>
+        </span>
+      </div>
+      <div class="lane" data-astro-cid-xrd5hpcw>
+        <span class="lane__name label" data-astro-cid-xrd5hpcw>Keys</span>
+        <span class="lane__clip clip-marks clip-keys" data-astro-cid-xrd5hpcw>
+          <b style="left:14%" data-astro-cid-xrd5hpcw>⌘ S</b><b style="left:44%" data-astro-cid-xrd5hpcw>⌘ ⇧ P</b><b style="left:74%" data-astro-cid-xrd5hpcw>⌘ Z</b>
+        </span>
+      </div>
+      <span class="tracks__playhead" data-astro-cid-xrd5hpcw></span>
+    </div>
+    <p class="tracks__foot label" data-astro-cid-xrd5hpcw>Every track stays editable after the take</p>
+  </div>
+      </div>
+    </div>
+  </div>
+</section>
+  <section class="section scene scene--reverse" aria-labelledby="pushin-title" data-astro-cid-bog6myad>
+  <div class="wrap" data-astro-cid-bog6myad>
+    <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 03</span>
+  <span class="slate__title">The push-in</span>
+  <span class="slate__rule"></span>
+  <span class="slate__tc">Auto-zoom</span>
+</div>
+    <div class="scene__grid" data-astro-cid-bog6myad>
+      <div class="scene__text cq" data-astro-cid-bog6myad>
+        <h2 id="pushin-title" class="display display--fit lines" style="--fit:17;--fit-max:5.25rem" data-astro-cid-3iqjw475>
+    <span class="line" data-astro-cid-3iqjw475><span data-astro-cid-3iqjw475>It zooms where</span></span>
+    <span class="line" style="--i:1" data-astro-cid-3iqjw475><span class="amber" data-astro-cid-3iqjw475>the action is.</span></span>
+  </h2>
+        <div class="scene__body" data-astro-cid-bog6myad>
+          
+  
+  <p data-astro-cid-3iqjw475>
+    Dollyscope pushes in toward your clicks and typing with spring easing: a calm, camera-like move that follows the
+    action and eases back out when you’re done. Want a different shot? Drop your own zoom segments on the timeline.
+  </p>
+  <p class="note" data-astro-cid-3iqjw475>
+    On Wayland desktops that hide clicks from apps, Dollyscope still auto-zooms by following the pointer and what changes
+    on screen.
+  </p>
+
+  
+
+        </div>
+      </div>
+      <div class="scene__art reveal" style="--i:1" data-astro-cid-bog6myad>
+        <div class="pin" data-loop aria-hidden="true" data-astro-cid-3iqjw475>
+    <div class="pin__bg" data-astro-cid-3iqjw475>
+      <div class="pin__frame" data-astro-cid-3iqjw475>
+        <div class="pin__canvas" data-astro-cid-3iqjw475>
+          <div class="pin__bar" data-astro-cid-3iqjw475><i data-astro-cid-3iqjw475></i><i data-astro-cid-3iqjw475></i><i data-astro-cid-3iqjw475></i><span data-astro-cid-3iqjw475></span></div>
+          <div class="pin__side" data-astro-cid-3iqjw475><b data-astro-cid-3iqjw475></b><b data-astro-cid-3iqjw475></b><b data-astro-cid-3iqjw475></b><b data-astro-cid-3iqjw475></b><b data-astro-cid-3iqjw475></b></div>
+          <span class="pin__h" data-astro-cid-3iqjw475></span>
+          <span class="pin__p" data-astro-cid-3iqjw475></span>
+          <span class="pin__p pin__p--2" data-astro-cid-3iqjw475></span>
+          <span class="pin__card pin__card--1" data-astro-cid-3iqjw475></span>
+          <span class="pin__card pin__card--2" data-astro-cid-3iqjw475></span>
+          <span class="pin__card pin__card--3" data-astro-cid-3iqjw475></span>
+          <span class="pin__field" data-astro-cid-3iqjw475><span class="pin__typed" data-astro-cid-3iqjw475></span><span class="pin__caret" data-astro-cid-3iqjw475></span></span>
+          <span class="pin__btn" data-astro-cid-3iqjw475></span>
+          <span class="pin__ripple pin__ripple--1" data-astro-cid-3iqjw475></span>
+          <span class="pin__ripple pin__ripple--2" data-astro-cid-3iqjw475></span>
+          <span class="pin__cursor" data-astro-cid-3iqjw475>
+            <svg viewBox="0 0 24 24" width="24" height="24" data-astro-cid-3iqjw475><path d="M5 3l14 8.2-6.1 1.3 3.6 6.6-2.7 1.4-3.6-6.6L5 18.3z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" data-astro-cid-3iqjw475></path></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="pin__hud label" data-astro-cid-3iqjw475>
+      <span data-astro-cid-3iqjw475>Auto-zoom</span>
+      <span class="pin__z" data-astro-cid-3iqjw475><span class="pin__z1" data-astro-cid-3iqjw475>1.0×</span><span class="pin__z2" data-astro-cid-3iqjw475>1.9×</span></span>
+      <span class="pin__spring" data-astro-cid-3iqjw475>Spring</span>
+    </div>
+  </div>
+      </div>
+    </div>
+  </div>
+</section>
+  <section class="section scene" aria-labelledby="glide-title" data-astro-cid-bog6myad>
+  <div class="wrap" data-astro-cid-bog6myad>
+    <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 04</span>
+  <span class="slate__title">The glide</span>
+  <span class="slate__rule"></span>
+  <span class="slate__tc">Cursor</span>
+</div>
+    <div class="scene__grid" data-astro-cid-bog6myad>
+      <div class="scene__text cq" data-astro-cid-bog6myad>
+        <h2 id="glide-title" class="display display--fit lines" style="--fit:19;--fit-max:5.25rem" data-astro-cid-so3jyahd>
+    <span class="line" data-astro-cid-so3jyahd><span data-astro-cid-so3jyahd>Your cursor,</span></span>
+    <span class="line" style="--i:1" data-astro-cid-so3jyahd><span class="amber" data-astro-cid-so3jyahd>on a dolly.</span></span>
+  </h2>
+        <div class="scene__body" data-astro-cid-bog6myad>
+          
+  
+  <p data-astro-cid-so3jyahd>
+    Shaky hand, twitchy trackpad? Dollyscope smooths the pointer into one continuous glide, makes it big enough to follow,
+    hides it when it sits idle and marks every click with a ripple.
+  </p>
+  <p data-astro-cid-so3jyahd>All of it happens after the take, from the cursor track, so you can dial it up, down or off at any point.</p>
+  <ul class="chips" role="list" aria-label="Cursor effects" data-astro-cid-so3jyahd>
+    <li class="chip" data-astro-cid-so3jyahd>Smoothing</li>
+    <li class="chip" data-astro-cid-so3jyahd>Cursor size</li>
+    <li class="chip" data-astro-cid-so3jyahd>Hide when idle</li>
+    <li class="chip" data-astro-cid-so3jyahd>Click ripples</li>
+  </ul>
+
+  
+
+        </div>
+      </div>
+      <div class="scene__art reveal" style="--i:1" data-astro-cid-bog6myad>
+        <div class="glide" data-loop aria-hidden="true" data-astro-cid-so3jyahd>
+    <svg class="glide__svg" viewBox="0 0 640 360" data-astro-cid-so3jyahd>
+      <defs data-astro-cid-so3jyahd>
+        <pattern id="glide-dots" width="20" height="20" patternUnits="userSpaceOnUse" data-astro-cid-so3jyahd>
+          <circle cx="2" cy="2" r="1.1" fill="currentColor" data-astro-cid-so3jyahd></circle>
+        </pattern>
+        <linearGradient id="glide-stroke" x1="0" y1="1" x2="1" y2="0" data-astro-cid-so3jyahd>
+          <stop offset="0" stop-color="#ffb13b" stop-opacity="0.15" data-astro-cid-so3jyahd></stop>
+          <stop offset="1" stop-color="#ffb13b" data-astro-cid-so3jyahd></stop>
+        </linearGradient>
+      </defs>
+      <rect class="glide__grid" width="640" height="360" fill="url(#glide-dots)" data-astro-cid-so3jyahd></rect>
+      <path class="glide__raw" d="M70.0 292.0 L70.0 279.7 L74.3 256.9 L79.4 237.7 L98.4 213.9 L119.6 206.0 L128.1 196.7 L133.8 185.3 L134.5 173.6 L146.6 159.2 L148.9 146.6 L159.9 151.3 L158.8 142.0 L165.7 134.6 L174.6 118.4 L190.4 116.7 L205.9 122.6 L208.0 103.0 L222.7 95.8 L237.7 100.4 L243.5 115.9 L258.5 117.8 L277.6 118.3 L285.2 120.1 L296.2 122.7 L298.2 138.5 L311.3 157.7 L312.2 160.0 L322.2 160.2 L339.4 184.5 L355.2 196.8 L351.8 208.4 L359.6 206.5 L388.2 220.5 L402.9 226.8 L405.1 231.8 L405.4 240.4 L434.9 239.9 L454.2 235.3 L465.3 226.1 L476.2 222.3 L483.3 226.1 L489.6 236.6 L506.8 222.8 L511.2 207.1 L513.5 201.3 L504.3 205.4 L515.5 201.2 L536.3 184.1 L544.9 172.2 L548.2 166.2 L550.2 146.2 L543.2 130.1 L555.6 117.2 L557.4 104.9 L566.6 105.5 L575.6 113.6 L569.2 107.0 L574.0 92.0" data-astro-cid-so3jyahd></path>
+      <path class="glide__smooth" d="M70 292 C128 180 160 104 242 108 C330 112 356 252 452 240 C522 231 540 122 574 92" stroke="url(#glide-stroke)" data-astro-cid-so3jyahd></path>
+      <circle class="glide__ripple" cx="574" cy="92" r="22" data-astro-cid-so3jyahd></circle>
+      <circle class="glide__ripple glide__ripple--2" cx="574" cy="92" r="22" data-astro-cid-so3jyahd></circle>
+    </svg>
+    <span class="glide__tag glide__tag--raw label" data-astro-cid-so3jyahd>Raw pointer</span>
+    <span class="glide__tag glide__tag--smooth label" data-astro-cid-so3jyahd>Glide</span>
+    <span class="glide__cur glide__cur--raw" data-astro-cid-so3jyahd>
+      <svg viewBox="0 0 24 24" data-astro-cid-so3jyahd><path d="M5 3l14 8.2-6.1 1.3 3.6 6.6-2.7 1.4-3.6-6.6L5 18.3z" fill="currentColor" data-astro-cid-so3jyahd></path></svg>
+    </span>
+    <span class="glide__cur glide__cur--smooth" data-astro-cid-so3jyahd>
+      <svg viewBox="0 0 24 24" data-astro-cid-so3jyahd><path d="M5 3l14 8.2-6.1 1.3 3.6 6.6-2.7 1.4-3.6-6.6L5 18.3z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" data-astro-cid-so3jyahd></path></svg>
+    </span>
+  </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>@keyframes glide-smooth{0.00%{transform:translate(10.94%, 81.11%)}2.21%{transform:translate(13.63%, 71.79%)}4.41%{transform:translate(16.15%, 63.19%)}6.62%{transform:translate(18.56%, 55.40%)}8.83%{transform:translate(20.94%, 48.49%)}11.03%{transform:translate(23.38%, 42.55%)}13.24%{transform:translate(25.96%, 37.66%)}15.45%{transform:translate(28.74%, 33.90%)}17.66%{transform:translate(31.82%, 31.34%)}19.86%{transform:translate(35.27%, 30.08%)}22.07%{transform:translate(39.20%, 30.25%)}24.28%{transform:translate(43.00%, 32.41%)}26.48%{transform:translate(46.37%, 36.28%)}28.69%{transform:translate(49.43%, 41.35%)}30.90%{transform:translate(52.32%, 47.06%)}33.10%{transform:translate(55.19%, 52.90%)}35.31%{transform:translate(58.16%, 58.33%)}37.52%{transform:translate(61.38%, 62.83%)}39.72%{transform:translate(64.99%, 65.85%)}41.93%{transform:translate(69.11%, 66.86%)}44.14%{transform:translate(72.78%, 65.77%)}46.34%{transform:translate(75.61%, 63.15%)}48.55%{transform:translate(78.04%, 59.30%)}50.76%{transform:translate(80.14%, 54.55%)}52.97%{transform:translate(81.98%, 49.22%)}55.17%{transform:translate(83.62%, 43.65%)}57.38%{transform:translate(85.15%, 38.17%)}59.59%{transform:translate(86.62%, 33.11%)}61.79%{transform:translate(88.11%, 28.79%)}64.00%{transform:translate(89.69%, 25.56%)}100%{transform:translate(89.69%, 25.56%)}}@keyframes glide-raw{0.00%{transform:translate(10.94%, 81.11%)}2.21%{transform:translate(11.60%, 71.35%)}4.41%{transform:translate(15.38%, 59.40%)}6.62%{transform:translate(20.02%, 54.64%)}8.83%{transform:translate(21.01%, 48.22%)}11.03%{transform:translate(23.27%, 40.73%)}13.24%{transform:translate(24.81%, 39.44%)}15.45%{transform:translate(27.28%, 32.90%)}17.66%{transform:translate(32.18%, 34.07%)}19.86%{transform:translate(34.79%, 26.62%)}22.07%{transform:translate(38.05%, 32.21%)}24.28%{transform:translate(43.38%, 32.86%)}26.48%{transform:translate(46.28%, 34.07%)}28.69%{transform:translate(48.65%, 43.81%)}30.90%{transform:translate(50.34%, 44.50%)}33.10%{transform:translate(55.50%, 54.68%)}35.31%{transform:translate(56.19%, 57.37%)}37.52%{transform:translate(62.96%, 63.01%)}39.72%{transform:translate(63.35%, 66.77%)}41.93%{transform:translate(70.98%, 65.37%)}44.14%{transform:translate(74.41%, 61.76%)}46.34%{transform:translate(76.50%, 65.72%)}48.55%{transform:translate(79.87%, 57.52%)}50.76%{transform:translate(78.79%, 57.04%)}52.97%{transform:translate(83.80%, 51.15%)}55.17%{transform:translate(85.65%, 46.15%)}57.38%{transform:translate(84.87%, 36.13%)}59.59%{transform:translate(87.09%, 29.14%)}61.79%{transform:translate(89.94%, 31.55%)}64.00%{transform:translate(89.69%, 25.56%)}100%{transform:translate(89.69%, 25.56%)}}</style>
+  <section class="section scene scene--reverse" aria-labelledby="keys-title" data-astro-cid-bog6myad>
+  <div class="wrap" data-astro-cid-bog6myad>
+    <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 05</span>
+  <span class="slate__title">The keys</span>
+  <span class="slate__rule"></span>
+  <span class="slate__tc">Keystroke overlay</span>
+</div>
+    <div class="scene__grid" data-astro-cid-bog6myad>
+      <div class="scene__text cq" data-astro-cid-bog6myad>
+        <h2 id="keys-title" class="display display--fit lines" style="--fit:17;--fit-max:5.25rem" data-astro-cid-zpzzkohy>
+    <span class="line" data-astro-cid-zpzzkohy><span data-astro-cid-zpzzkohy>Shortcuts on.</span></span>
+    <span class="line" style="--i:1" data-astro-cid-zpzzkohy><span class="amber" data-astro-cid-zpzzkohy>Passwords off.</span></span>
+  </h2>
+        <div class="scene__body" data-astro-cid-bog6myad>
+          
+  
+  <p data-astro-cid-zpzzkohy>
+    Turn on the keystroke overlay and viewers see the shortcuts you press, right where they’re looking. By default it
+    shows <strong data-astro-cid-zpzzkohy>shortcuts only</strong>.
+  </p>
+  <p data-astro-cid-zpzzkohy>
+    Plain typing is never shown unless you switch it on yourself, so the password you typed halfway through the take
+    stays out of the video.
+  </p>
+
+  
+
+        </div>
+      </div>
+      <div class="scene__art reveal" style="--i:1" data-astro-cid-bog6myad>
+        <div class="keys" data-loop aria-hidden="true" data-astro-cid-zpzzkohy>
+    <div class="keys__screen" data-astro-cid-zpzzkohy>
+      <div class="keys__form" data-astro-cid-zpzzkohy>
+        <span class="keys__label" data-astro-cid-zpzzkohy>Password</span>
+        <span class="keys__field" data-astro-cid-zpzzkohy>
+          <i style="--d:0" data-astro-cid-zpzzkohy></i><i style="--d:1" data-astro-cid-zpzzkohy></i><i style="--d:2" data-astro-cid-zpzzkohy></i><i style="--d:3" data-astro-cid-zpzzkohy></i><i style="--d:4" data-astro-cid-zpzzkohy></i><i style="--d:5" data-astro-cid-zpzzkohy></i><i style="--d:6" data-astro-cid-zpzzkohy></i><i style="--d:7" data-astro-cid-zpzzkohy></i><i style="--d:8" data-astro-cid-zpzzkohy></i>
+          <span class="keys__caret" data-astro-cid-zpzzkohy></span>
+        </span>
+      </div>
+      <div class="keys__overlay" data-astro-cid-zpzzkohy>
+        <span class="keys__combo keys__combo--a" data-astro-cid-zpzzkohy>
+          <kbd data-astro-cid-zpzzkohy>⌘</kbd><kbd data-astro-cid-zpzzkohy>⇧</kbd><kbd data-astro-cid-zpzzkohy>P</kbd>
+        </span>
+        <span class="keys__combo keys__combo--b" data-astro-cid-zpzzkohy>
+          <kbd data-astro-cid-zpzzkohy>Ctrl</kbd><kbd data-astro-cid-zpzzkohy>Shift</kbd><kbd data-astro-cid-zpzzkohy>T</kbd>
+        </span>
+      </div>
+    </div>
+    <div class="keys__legend label" data-astro-cid-zpzzkohy>
+      <span class="keys__state keys__state--on" data-astro-cid-zpzzkohy><i data-astro-cid-zpzzkohy></i>Shortcut shown</span>
+      <span class="keys__state keys__state--off" data-astro-cid-zpzzkohy><i data-astro-cid-zpzzkohy></i>Typing hidden</span>
+    </div>
+  </div>
+      </div>
+    </div>
+  </div>
+</section>
+  <section class="section sheet-section" aria-labelledby="sheet-title" data-astro-cid-clmaqmgc>
+  <div class="wrap" data-astro-cid-clmaqmgc>
+    <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 06–10</span>
+  <span class="slate__title">Contact sheet</span>
+  <span class="slate__rule"></span>
+  <span class="slate__tc">Roll 2</span>
+</div>
+    <div class="sheet-head" data-astro-cid-clmaqmgc>
+      <div class="cq" data-astro-cid-clmaqmgc>
+        <h2 id="sheet-title" class="display display--fit lines" style="--fit:11.5;--fit-max:5.5rem" data-astro-cid-clmaqmgc>
+          <span class="line" data-astro-cid-clmaqmgc><span data-astro-cid-clmaqmgc>The rest of the crew.</span></span>
+        </h2>
+      </div>
+      <p class="lede reveal" data-astro-cid-clmaqmgc>An editor, a look department, captions, a print lab and a rig that stays out of the way.</p>
+    </div>
+
+    <div class="sheet" data-astro-cid-clmaqmgc>
+      <p class="sheet__edge" aria-hidden="true" data-astro-cid-clmaqmgc>▸ Dollyscope 5219 &nbsp; 06 &nbsp;▸ 07 &nbsp;▸ 08 &nbsp;▸ 09 &nbsp;▸ 10</p>
+      <div class="sheet__grid" data-astro-cid-clmaqmgc>
+        <article class="frame frame--edit reveal" aria-labelledby="f-edit" data-astro-cid-clmaqmgc>
+          <p class="frame__no label" aria-hidden="true" data-astro-cid-clmaqmgc><span data-astro-cid-clmaqmgc>06</span>The edit</p>
+          <div class="frame__art tl" data-loop aria-hidden="true" data-astro-cid-clmaqmgc>
+            <div class="tl__ruler" data-astro-cid-clmaqmgc></div>
+            <div class="tl__lane" data-astro-cid-clmaqmgc>
+              <span class="tl__seg tl__seg--a" data-astro-cid-clmaqmgc><i class="tl__trim" data-astro-cid-clmaqmgc></i></span>
+              <span class="tl__cut" data-astro-cid-clmaqmgc>Cut</span>
+              <span class="tl__seg tl__seg--b" data-astro-cid-clmaqmgc><em data-astro-cid-clmaqmgc>2×<span class="tl__long" data-astro-cid-clmaqmgc> speed</span></em></span>
+              <span class="tl__seg tl__seg--c" data-astro-cid-clmaqmgc><i class="tl__trim tl__trim--r" data-astro-cid-clmaqmgc></i></span>
+            </div>
+            <div class="tl__lane tl__lane--zoom" data-astro-cid-clmaqmgc>
+              <span class="tl__zoom" style="left:6%;width:24%" data-astro-cid-clmaqmgc><span class="tl__long" data-astro-cid-clmaqmgc>Zoom </span>1.8×</span>
+              <span class="tl__zoom tl__zoom--manual" style="left:61%;width:21%" data-astro-cid-clmaqmgc><span class="tl__long" data-astro-cid-clmaqmgc>Zoom </span>1.4×</span>
+            </div>
+            <span class="tl__head" data-astro-cid-clmaqmgc></span>
+          </div>
+          <h3 id="f-edit" class="frame__title" data-astro-cid-clmaqmgc>Trim, cut, speed up, zoom.</h3>
+          <p data-astro-cid-clmaqmgc>A timeline with trim, cut, speed-up and zoom segments. Auto-zooms land there as segments you can move, stretch or delete.</p>
+        </article>
+
+        <article class="frame frame--captions reveal" style="--i:1" aria-labelledby="f-captions" data-astro-cid-clmaqmgc>
+          <p class="frame__no label" aria-hidden="true" data-astro-cid-clmaqmgc><span data-astro-cid-clmaqmgc>07</span>The captions</p>
+          <div class="frame__art cap" data-loop aria-hidden="true" data-astro-cid-clmaqmgc>
+            <svg class="cap__wave" viewBox="0 0 112 24" preserveAspectRatio="none" data-astro-cid-clmaqmgc>
+              <rect x="0" y="10.0198235153732" width="1.1" height="3.9603529692536" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="2" y="6.141905788808419" width="1.1" height="11.716188422383162" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="4" y="4.458052154413375" width="1.1" height="15.08389569117325" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="6" y="7.631348511798173" width="1.1" height="8.737302976403654" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="8" y="4.184932602226857" width="1.1" height="15.630134795546287" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="10" y="9.164955409746117" width="1.1" height="5.670089180507766" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="12" y="7.9469961871824255" width="1.1" height="8.106007625635149" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="14" y="6.790801437636584" width="1.1" height="10.418397124726832" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="16" y="7.161717688415925" width="1.1" height="9.67656462316815" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="18" y="6.001058877328366" width="1.1" height="11.997882245343268" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="20" y="5.813371369663594" width="1.1" height="12.373257260672812" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="22" y="6.541907678914211" width="1.1" height="10.916184642171578" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="24" y="8.922628149129016" width="1.1" height="6.154743701741968" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="26" y="8.619718732947673" width="1.1" height="6.760562534104655" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="28" y="7.6768470820267725" width="1.1" height="8.646305835946455" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="30" y="4.17142711531009" width="1.1" height="15.65714576937982" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="32" y="6.877065436304768" width="1.1" height="10.245869127390463" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="34" y="9.703143391315468" width="1.1" height="4.593713217369066" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="36" y="3.354045266956563" width="1.1" height="17.291909466086874" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="38" y="8.001974271722506" width="1.1" height="7.996051456554989" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="40" y="9.612608421435487" width="1.1" height="4.7747831571290265" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="42" y="7.523812284104609" width="1.1" height="8.952375431790783" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="44" y="3.381264977571515" width="1.1" height="17.23747004485697" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="46" y="4.766756580245697" width="1.1" height="14.466486839508606" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="48" y="8.002419191862362" width="1.1" height="7.995161616275274" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="50" y="4.297974346483845" width="1.1" height="15.40405130703231" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="52" y="5.948079987479579" width="1.1" height="12.103840025040842" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="54" y="7.789446056660129" width="1.1" height="8.421107886679742" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="56" y="9.433823160873835" width="1.1" height="5.132353678252328" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="58" y="6.929453209726527" width="1.1" height="10.141093580546945" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="60" y="7.408482044850608" width="1.1" height="9.183035910298784" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="62" y="5.412527252428716" width="1.1" height="13.174945495142568" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="64" y="7.845531898213543" width="1.1" height="8.308936203572914" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="66" y="8.11949282798075" width="1.1" height="7.761014344038502" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="68" y="4.091008200466546" width="1.1" height="15.817983599066908" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="70" y="4.24151130729499" width="1.1" height="15.51697738541002" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="72" y="8.571693892634656" width="1.1" height="6.8566122147306885" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="74" y="3.5176739812288336" width="1.1" height="16.964652037542333" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="76" y="2.9654216425926396" width="1.1" height="18.06915671481472" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="78" y="4.912589199626041" width="1.1" height="14.174821600747919" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="80" y="8.888923711101594" width="1.1" height="6.222152577796811" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="82" y="4.900496109986404" width="1.1" height="14.199007780027191" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="84" y="5.787964583664362" width="1.1" height="12.424070832671276" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="86" y="3.916126647191673" width="1.1" height="16.167746705616654" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="88" y="7.782501721265345" width="1.1" height="8.43499655746931" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="90" y="6.746433579628334" width="1.1" height="10.507132840743331" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="92" y="8.613354821560185" width="1.1" height="6.773290356879631" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="94" y="6.481740777767582" width="1.1" height="11.036518444464836" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="96" y="7.314171966093397" width="1.1" height="9.371656067813205" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="98" y="8.882614518991138" width="1.1" height="6.2347709620177225" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="100" y="5.954417910669745" width="1.1" height="12.09116417866051" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="102" y="7.8683286991942785" width="1.1" height="8.263342601611443" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="104" y="8.728751409614807" width="1.1" height="6.542497180770386" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="106" y="7.0567815015496045" width="1.1" height="9.886436996900791" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="108" y="3.1259343855436033" width="1.1" height="17.748131228912793" rx="0.55" data-astro-cid-clmaqmgc></rect><rect x="110" y="2.5261497281668124" width="1.1" height="18.947700543666375" rx="0.55" data-astro-cid-clmaqmgc></rect>
+            </svg>
+            <p class="cap__line" data-astro-cid-clmaqmgc><span style="--w:0" data-astro-cid-clmaqmgc>Captions</span><span style="--w:1" data-astro-cid-clmaqmgc>are</span><span style="--w:2" data-astro-cid-clmaqmgc>made</span><span style="--w:3" data-astro-cid-clmaqmgc>on</span><span style="--w:4" data-astro-cid-clmaqmgc>your</span><span style="--w:5" data-astro-cid-clmaqmgc>device.</span></p>
+          </div>
+          <h3 id="f-captions" class="frame__title" data-astro-cid-clmaqmgc>Captions, made on your machine.</h3>
+          <p data-astro-cid-clmaqmgc>Optional on-device speech-to-text. The Whisper model downloads once, is checksum-verified, and runs on your GPU where possible.</p>
+        </article>
+
+        <article class="frame frame--look reveal" aria-labelledby="f-look" data-astro-cid-clmaqmgc>
+          <p class="frame__no label" aria-hidden="true" data-astro-cid-clmaqmgc><span data-astro-cid-clmaqmgc>08</span>The look</p>
+          <div class="look" data-astro-cid-clmaqmgc>
+            <div class="frame__art look__stage" aria-hidden="true" data-astro-cid-clmaqmgc>
+              <div class="look__bg" data-astro-cid-clmaqmgc>
+                <div class="look__shot" data-astro-cid-clmaqmgc><i data-astro-cid-clmaqmgc></i><i data-astro-cid-clmaqmgc></i><i data-astro-cid-clmaqmgc></i></div>
+              </div>
+            </div>
+            <div class="look__controls" data-astro-cid-clmaqmgc>
+              <fieldset class="look__group" data-astro-cid-clmaqmgc>
+                <legend class="label" data-astro-cid-clmaqmgc>Aspect</legend>
+                <label class="look__opt" data-astro-cid-clmaqmgc>
+                      <input type="radio" name="look-aspect" value="16-9" checked data-astro-cid-clmaqmgc>
+                      <span data-astro-cid-clmaqmgc>16:9</span>
+                    </label><label class="look__opt" data-astro-cid-clmaqmgc>
+                      <input type="radio" name="look-aspect" value="9-16" data-astro-cid-clmaqmgc>
+                      <span data-astro-cid-clmaqmgc>9:16</span>
+                    </label><label class="look__opt" data-astro-cid-clmaqmgc>
+                      <input type="radio" name="look-aspect" value="1-1" data-astro-cid-clmaqmgc>
+                      <span data-astro-cid-clmaqmgc>1:1</span>
+                    </label><label class="look__opt" data-astro-cid-clmaqmgc>
+                      <input type="radio" name="look-aspect" value="4-5" data-astro-cid-clmaqmgc>
+                      <span data-astro-cid-clmaqmgc>4:5</span>
+                    </label>
+              </fieldset>
+              <fieldset class="look__group" data-astro-cid-clmaqmgc>
+                <legend class="label" data-astro-cid-clmaqmgc>Background</legend>
+                <label class="look__opt" data-astro-cid-clmaqmgc>
+                      <input type="radio" name="look-bg" value="gradient" checked data-astro-cid-clmaqmgc>
+                      <span data-astro-cid-clmaqmgc>Gradient</span>
+                    </label><label class="look__opt" data-astro-cid-clmaqmgc>
+                      <input type="radio" name="look-bg" value="wallpaper" data-astro-cid-clmaqmgc>
+                      <span data-astro-cid-clmaqmgc>Wallpaper</span>
+                    </label><label class="look__opt" data-astro-cid-clmaqmgc>
+                      <input type="radio" name="look-bg" value="blur" data-astro-cid-clmaqmgc>
+                      <span data-astro-cid-clmaqmgc>Blur</span>
+                    </label><label class="look__opt" data-astro-cid-clmaqmgc>
+                      <input type="radio" name="look-bg" value="solid" data-astro-cid-clmaqmgc>
+                      <span data-astro-cid-clmaqmgc>Solid</span>
+                    </label>
+              </fieldset>
+            </div>
+          </div>
+          <h3 id="f-look" class="frame__title" data-astro-cid-clmaqmgc>Frame it. Try it here.</h3>
+          <p data-astro-cid-clmaqmgc>Padding, background (gradients, built-in wallpapers, blur, solid colour or your own image), corner radius, shadow and inset. Presets for 16:9, 9:16, 1:1 and 4:5.</p>
+        </article>
+
+        <article class="frame frame--print reveal" style="--i:1" aria-labelledby="f-print" data-astro-cid-clmaqmgc>
+          <p class="frame__no label" aria-hidden="true" data-astro-cid-clmaqmgc><span data-astro-cid-clmaqmgc>09</span>The print</p>
+          <div class="frame__art print" data-loop aria-hidden="true" data-astro-cid-clmaqmgc>
+            <div class="print__formats" data-astro-cid-clmaqmgc>
+              <span class="is-on" data-astro-cid-clmaqmgc>MP4 · H.264</span><span data-astro-cid-clmaqmgc>HEVC</span><span data-astro-cid-clmaqmgc>GIF</span>
+            </div>
+            <div class="print__presets label" data-astro-cid-clmaqmgc><span data-astro-cid-clmaqmgc>Web</span><span class="is-on" data-astro-cid-clmaqmgc>Social</span></div>
+            <div class="print__bar" data-astro-cid-clmaqmgc><span data-astro-cid-clmaqmgc></span></div>
+            <div class="print__meta label" data-astro-cid-clmaqmgc><span data-astro-cid-clmaqmgc>Hardware encoder</span><span class="print__pct" data-astro-cid-clmaqmgc></span><span class="print__cancel" data-astro-cid-clmaqmgc>Cancel</span></div>
+          </div>
+          <h3 id="f-print" class="frame__title" data-astro-cid-clmaqmgc>MP4 or GIF, fast.</h3>
+          <p data-astro-cid-clmaqmgc>MP4 (H.264, plus HEVC where available) and GIF, with web and social presets. Hardware encoding, a progress bar and a cancel button.</p>
+        </article>
+
+        <article class="frame frame--rig reveal" aria-labelledby="f-rig" data-astro-cid-clmaqmgc>
+          <p class="frame__no label" aria-hidden="true" data-astro-cid-clmaqmgc><span data-astro-cid-clmaqmgc>10</span>The rig</p>
+          <div class="rig" data-astro-cid-clmaqmgc>
+            <div class="rig__title" data-astro-cid-clmaqmgc>
+              <h3 id="f-rig" class="frame__title" data-astro-cid-clmaqmgc>Native, not a browser in disguise.</h3>
+              <p data-astro-cid-clmaqmgc>Built in Rust, with no Electron. A small download that starts fast, sits in your tray or menu bar, and follows your system’s dark or light mode.</p>
+            </div>
+            <dl class="rig__specs" data-astro-cid-clmaqmgc>
+              <div data-astro-cid-clmaqmgc><dt class="label" data-astro-cid-clmaqmgc>Built in</dt><dd data-astro-cid-clmaqmgc>Rust</dd></div>
+              <div data-astro-cid-clmaqmgc><dt class="label" data-astro-cid-clmaqmgc>Electron</dt><dd data-astro-cid-clmaqmgc>None</dd></div>
+              <div data-astro-cid-clmaqmgc><dt class="label" data-astro-cid-clmaqmgc>Lives in</dt><dd data-astro-cid-clmaqmgc>Tray · menu bar</dd></div>
+              <div data-astro-cid-clmaqmgc><dt class="label" data-astro-cid-clmaqmgc>Looks</dt><dd data-astro-cid-clmaqmgc>Dark · light</dd></div>
+              <div data-astro-cid-clmaqmgc><dt class="label" data-astro-cid-clmaqmgc>Linux</dt><dd data-astro-cid-clmaqmgc>X11 · Wayland</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+      <p class="sheet__edge sheet__edge--bottom" aria-hidden="true" data-astro-cid-clmaqmgc>◂ 10 &nbsp;◂ 09 &nbsp;◂ 08 &nbsp;◂ 07 &nbsp;◂ 06 &nbsp; Dollyscope 5219 ◂</p>
+    </div>
+  </div>
+</section>
+  <section class="section closed" id="privacy" aria-labelledby="closed-title" data-astro-cid-gjjrev3e>
+  <div class="wrap" data-astro-cid-gjjrev3e>
+    <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 11</span>
+  <span class="slate__title">Closed set</span>
+  <span class="slate__rule"></span>
+  <span class="slate__tc">Quiet on set</span>
+</div>
+    <div class="closed__grid" data-astro-cid-gjjrev3e>
+      <div class="cq" data-astro-cid-gjjrev3e>
+        <p class="closed__lamp label" aria-hidden="true" data-astro-cid-gjjrev3e><span class="rec-dot rec-dot--blink" data-astro-cid-gjjrev3e></span>Rolling · closed set</p>
+        <h2 id="closed-title" class="display display--fit lines" style="--fit:17;--fit-max:7.25rem" data-astro-cid-gjjrev3e>
+          <span class="line" data-astro-cid-gjjrev3e><span data-astro-cid-gjjrev3e>Nothing leaves</span></span>
+          <span class="line" style="--i:1" data-astro-cid-gjjrev3e><span class="amber" data-astro-cid-gjjrev3e>the set.</span></span>
+        </h2>
+        <p class="lede reveal" style="margin-top:24px" data-astro-cid-gjjrev3e>
+          Your screen shows your work, your mail, your passwords. So Dollyscope keeps it all on your computer. Private
+          and local-first, by design.
+        </p>
+      </div>
+      <ul class="closed__claims" role="list" data-astro-cid-gjjrev3e>
+        <li class="reveal" style="--i:0" data-astro-cid-gjjrev3e>
+              <h3 class="closed__claim" data-astro-cid-gjjrev3e>No account</h3>
+              <p data-astro-cid-gjjrev3e>Nothing to sign up for or sign into. Your license key works offline.</p>
+            </li><li class="reveal" style="--i:1" data-astro-cid-gjjrev3e>
+              <h3 class="closed__claim" data-astro-cid-gjjrev3e>No telemetry</h3>
+              <p data-astro-cid-gjjrev3e>No analytics or usage tracking in the app.</p>
+            </li><li class="reveal" style="--i:2" data-astro-cid-gjjrev3e>
+              <h3 class="closed__claim" data-astro-cid-gjjrev3e>Nothing uploaded</h3>
+              <p data-astro-cid-gjjrev3e>Recordings, projects and exports stay on your disk.</p>
+            </li><li class="reveal" style="--i:3" data-astro-cid-gjjrev3e>
+              <h3 class="closed__claim" data-astro-cid-gjjrev3e>Works offline</h3>
+              <p data-astro-cid-gjjrev3e>Record, edit and export with the network cable pulled.</p>
+            </li>
+      </ul>
+    </div>
+
+    <div class="callsheet reveal" data-astro-cid-gjjrev3e>
+      <div class="callsheet__head" data-astro-cid-gjjrev3e>
+        <h3 class="callsheet__title" data-astro-cid-gjjrev3e>Call sheet</h3>
+        <p class="muted" data-astro-cid-gjjrev3e>The only times Dollyscope talks to the internet. Each is optional.</p>
+      </div>
+      <ol class="callsheet__list" role="list" data-astro-cid-gjjrev3e>
+        <li data-astro-cid-gjjrev3e>
+          <span class="callsheet__no label" aria-hidden="true" data-astro-cid-gjjrev3e>01</span>
+          <div data-astro-cid-gjjrev3e>
+            <p class="callsheet__what" data-astro-cid-gjjrev3e>Update check</p>
+            <p class="fine" data-astro-cid-gjjrev3e>Asks GitHub whether a newer version exists. Optional, and you can turn it off.</p>
+          </div>
+          <span class="chip" data-astro-cid-gjjrev3e>github.com</span>
+        </li>
+        <li data-astro-cid-gjjrev3e>
+          <span class="callsheet__no label" aria-hidden="true" data-astro-cid-gjjrev3e>02</span>
+          <div data-astro-cid-gjjrev3e>
+            <p class="callsheet__what" data-astro-cid-gjjrev3e>Caption model download</p>
+            <p class="fine" data-astro-cid-gjjrev3e>A one-time download of the speech-to-text model, only if you use captions. Checksum-verified.</p>
+          </div>
+          <span class="chip" data-astro-cid-gjjrev3e>huggingface.co</span>
+        </li>
+        <li data-astro-cid-gjjrev3e>
+          <span class="callsheet__no label" aria-hidden="true" data-astro-cid-gjjrev3e>03</span>
+          <div data-astro-cid-gjjrev3e>
+            <p class="callsheet__what" data-astro-cid-gjjrev3e>H.264 codec, if your computer lacks one</p>
+            <p class="fine" data-astro-cid-gjjrev3e>Only on systems without a hardware H.264 encoder, and only if you agree: Cisco's free OpenH264. Checksum-verified.</p>
+          </div>
+          <span class="chip" data-astro-cid-gjjrev3e>openh264.org</span>
+        </li>
+      </ol>
+      <p class="fine callsheet__foot" data-astro-cid-gjjrev3e>
+        This website has no analytics or tracking either; the checkout page loads Stripe to take your payment.
+        <a href="/dollyscope-site/privacy/" data-astro-cid-gjjrev3e>Privacy policy</a>
+      </p>
+    </div>
+  </div>
+</section>
+  <section class="section box" id="compare" aria-labelledby="box-title" data-astro-cid-gowq7fjp>
+  <div class="wrap" data-astro-cid-gowq7fjp>
+    <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 12</span>
+  <span class="slate__title">Box office</span>
+  <span class="slate__rule"></span>
+  <span class="slate__tc">As of Nov 30, 2026</span>
+</div>
+    <div class="box__grid" data-astro-cid-gowq7fjp>
+      <div class="box__intro cq" data-astro-cid-gowq7fjp>
+        <h2 id="box-title" class="display display--fit lines" style="--fit:16;--fit-max:7.25rem" data-astro-cid-gowq7fjp>
+          <span class="line" data-astro-cid-gowq7fjp><span data-astro-cid-gowq7fjp>Pay once.</span></span>
+          <span class="line" style="--i:1" data-astro-cid-gowq7fjp><span class="amber" data-astro-cid-gowq7fjp>Keep the print.</span></span>
+        </h2>
+        <p class="lede reveal" style="margin-top:24px" data-astro-cid-gowq7fjp>
+          Dollyscope runs entirely on your computer, so there’s nothing to rent. Buy it once and it’s yours, with every
+          1.x update included.
+        </p>
+        <ul class="box__facts reveal" role="list" data-astro-cid-gowq7fjp>
+          <li data-astro-cid-gowq7fjp>
+            <strong data-astro-cid-gowq7fjp>$89 one-time</strong> ($59 at launch)
+            for Dollyscope, on Windows, macOS and Linux.
+          </li>
+          <li data-astro-cid-gowq7fjp>
+            Screen Studio is sold by subscription ($9/month billed yearly or $29/month billed
+            monthly); one-time licenses are no longer available for new purchases.<sup data-astro-cid-gowq7fjp><a href="#src-1" data-astro-cid-gowq7fjp>1</a></sup>
+          </li>
+          <li data-astro-cid-gowq7fjp>Screen Studio currently supports macOS only.<sup data-astro-cid-gowq7fjp><a href="#src-2" data-astro-cid-gowq7fjp>2</a></sup></li>
+          <li data-astro-cid-gowq7fjp>
+            Also subscription-only: Tella ($13–24/month)<sup data-astro-cid-gowq7fjp><a href="#src-3" data-astro-cid-gowq7fjp>3</a></sup> and Camtasia (from $179.88/year).<sup data-astro-cid-gowq7fjp><a href="#src-4" data-astro-cid-gowq7fjp>4</a></sup>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="ledger reveal" style="--i:1" data-astro-cid-gowq7fjp>
+        <div class="ledger__head" data-astro-cid-gowq7fjp>
+          <p class="ledger__title" data-astro-cid-gowq7fjp>What you’ve paid, over time</p>
+          <ul class="ledger__legend" role="list" data-astro-cid-gowq7fjp>
+            <li data-astro-cid-gowq7fjp><span class="sw sw--accent" aria-hidden="true" data-astro-cid-gowq7fjp></span>Dollyscope, one-time launch price</li>
+            <li data-astro-cid-gowq7fjp><span class="sw sw--muted" aria-hidden="true" data-astro-cid-gowq7fjp></span>Screen Studio, yearly plan</li>
+          </ul>
+        </div>
+        <table class="ledger__table" role="table" data-astro-cid-gowq7fjp>
+          <caption class="visually-hidden" data-astro-cid-gowq7fjp>
+            Cumulative cost in US dollars after one, two and three years: Dollyscope at its one-time price versus
+            Screen Studio’s yearly plan at $108 a year. Prices as of Nov 30, 2026.
+          </caption>
+          <thead class="visually-hidden" role="rowgroup" data-astro-cid-gowq7fjp>
+            <tr role="row" data-astro-cid-gowq7fjp>
+              <th role="columnheader" scope="col" data-astro-cid-gowq7fjp>After</th>
+              <th role="columnheader" scope="col" data-astro-cid-gowq7fjp>Dollyscope</th>
+              <th role="columnheader" scope="col" data-astro-cid-gowq7fjp>Screen Studio, yearly plan</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup" data-astro-cid-gowq7fjp>
+            <tr role="row" class="group" data-astro-cid-gowq7fjp>
+                  <th role="rowheader" scope="row" class="group__label" data-astro-cid-gowq7fjp>
+                    After 1 year
+                  </th>
+                  <td role="cell" class="group__cell" data-astro-cid-gowq7fjp>
+                    <span class="bar bar--accent" style="--v:0.18209876543209877" data-astro-cid-gowq7fjp></span>
+                    <span class="val" data-astro-cid-gowq7fjp>$59</span>
+                    <span class="who" aria-hidden="true" data-astro-cid-gowq7fjp>Dollyscope</span>
+                  </td>
+                  <td role="cell" class="group__cell" data-astro-cid-gowq7fjp>
+                    <span class="bar bar--muted" style="--v:0.3333333333333333" data-astro-cid-gowq7fjp></span>
+                    <span class="val" data-astro-cid-gowq7fjp>$108</span>
+                    <span class="who" aria-hidden="true" data-astro-cid-gowq7fjp>Screen Studio</span>
+                  </td>
+                </tr><tr role="row" class="group" data-astro-cid-gowq7fjp>
+                  <th role="rowheader" scope="row" class="group__label" data-astro-cid-gowq7fjp>
+                    After 2 years
+                  </th>
+                  <td role="cell" class="group__cell" data-astro-cid-gowq7fjp>
+                    <span class="bar bar--accent" style="--v:0.18209876543209877" data-astro-cid-gowq7fjp></span>
+                    <span class="val" data-astro-cid-gowq7fjp>$59</span>
+                    
+                  </td>
+                  <td role="cell" class="group__cell" data-astro-cid-gowq7fjp>
+                    <span class="bar bar--muted" style="--v:0.6666666666666666" data-astro-cid-gowq7fjp></span>
+                    <span class="val" data-astro-cid-gowq7fjp>$216</span>
+                    
+                  </td>
+                </tr><tr role="row" class="group" data-astro-cid-gowq7fjp>
+                  <th role="rowheader" scope="row" class="group__label" data-astro-cid-gowq7fjp>
+                    After 3 years
+                  </th>
+                  <td role="cell" class="group__cell" data-astro-cid-gowq7fjp>
+                    <span class="bar bar--accent" style="--v:0.18209876543209877" data-astro-cid-gowq7fjp></span>
+                    <span class="val" data-astro-cid-gowq7fjp>$59</span>
+                    
+                  </td>
+                  <td role="cell" class="group__cell" data-astro-cid-gowq7fjp>
+                    <span class="bar bar--muted" style="--v:1" data-astro-cid-gowq7fjp></span>
+                    <span class="val" data-astro-cid-gowq7fjp>$324</span>
+                    
+                  </td>
+                </tr>
+          </tbody>
+        </table>
+        <figcaption class="fine ledger__note" data-astro-cid-gowq7fjp>
+          Assumes the yearly plan renews at today’s price. Dollyscope’s one-time price includes every 1.x update; the
+          regular price is $89.
+        </figcaption>
+      </figure>
+    </div>
+
+    <ol class="sources fine" aria-label="Sources" data-astro-cid-gowq7fjp>
+      <li id="src-1" data-astro-cid-gowq7fjp>
+        <a href="https://screen.studio/pricing" rel="noopener nofollow" data-astro-cid-gowq7fjp>screen.studio/pricing</a>
+      </li>
+      <li id="src-2" data-astro-cid-gowq7fjp><a href="https://screen.studio/" rel="noopener nofollow" data-astro-cid-gowq7fjp>screen.studio (FAQ)</a></li>
+      <li id="src-3" data-astro-cid-gowq7fjp><a href="https://www.tella.com/pricing" rel="noopener nofollow" data-astro-cid-gowq7fjp>tella.com/pricing</a></li>
+      <li id="src-4" data-astro-cid-gowq7fjp><a href="https://www.techsmith.com/store/camtasia" rel="noopener nofollow" data-astro-cid-gowq7fjp>techsmith.com/store/camtasia</a></li>
+    </ol>
+    <p class="fine sources__note" data-astro-cid-gowq7fjp>
+      Prices and platforms as published by each vendor, checked <time datetime="2026-11-30" data-astro-cid-gowq7fjp>Nov 30, 2026</time>; they
+      may have changed since. Product names are trademarks of their owners. Dollyscope is not affiliated with them.
+    </p>
+  </div>
+</section>
+  <section class="section pricing" id="pricing" aria-labelledby="pricing-title" data-astro-cid-tl27rjbg>
+  <div class="wrap" data-astro-cid-tl27rjbg>
+    <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 13</span>
+  <span class="slate__title">Admission</span>
+  <span class="slate__rule"></span>
+  <span class="slate__tc">Launch price</span>
+</div>
+    <div class="pricing__head" data-astro-cid-tl27rjbg>
+      <div class="cq" data-astro-cid-tl27rjbg>
+      <h2 id="pricing-title" class="display display--fit lines" style="--fit:15;--fit-max:7.25rem" data-astro-cid-tl27rjbg>
+        <span class="line" data-astro-cid-tl27rjbg><span data-astro-cid-tl27rjbg>One ticket.</span></span>
+        <span class="line" style="--i:1" data-astro-cid-tl27rjbg><span class="amber" data-astro-cid-tl27rjbg>Every screening.</span></span>
+      </h2>
+      </div>
+      <p class="lede reveal" data-astro-cid-tl27rjbg>
+        Try everything free for 14 days. If Dollyscope earns its place in your dock, buy it once and keep it.
+      </p>
+    </div>
+    <div class="pricing__ticket reveal" data-astro-cid-tl27rjbg>
+      <article class="ticket" aria-labelledby="pricing-ticket" data-astro-cid-oaf5dr2c>
+  <div class="ticket__main" data-astro-cid-oaf5dr2c>
+    <p class="ticket__kicker label" data-astro-cid-oaf5dr2c><span data-astro-cid-oaf5dr2c>Admit one</span><span data-astro-cid-oaf5dr2c>Dollyscope 1.x</span></p>
+    <h3 id="pricing-ticket" class="visually-hidden" data-astro-cid-oaf5dr2c="true">Dollyscope license</h3>
+    <div class="ticket__cols" data-astro-cid-oaf5dr2c>
+    <div class="ticket__left" data-astro-cid-oaf5dr2c>
+    <div class="ticket__price" data-astro-cid-oaf5dr2c>
+      <span class="ticket__amount" data-price-now data-astro-cid-oaf5dr2c>$59</span>
+      <span class="ticket__was" data-price-was-wrap data-astro-cid-oaf5dr2c>
+            <s class="strike" data-astro-cid-oaf5dr2c>
+              <span class="visually-hidden" data-astro-cid-oaf5dr2c>Regular price </span>
+              <span data-price-was data-astro-cid-oaf5dr2c>$89</span>
+            </s>
+            <span class="label ticket__launch" data-astro-cid-oaf5dr2c>Launch price</span>
+          </span>
+    </div>
+    <p class="ticket__terms" data-astro-cid-oaf5dr2c>One-time purchase · USD · yours to keep</p>
+    <div class="ticket__actions" data-astro-cid-oaf5dr2c>
+          <a class="btn btn--primary btn--lg" href="/dollyscope-site/buy/" data-astro-cid-oaf5dr2c>
+            Buy now for $59
+          </a>
+          <a class="btn btn--lg" href="/dollyscope-site/download/" data-astro-cid-oaf5dr2c>
+            Try it free for 14 days
+          </a>
+        </div>
+    </div>
+    <div class="ticket__right" data-astro-cid-oaf5dr2c>
+      <p class="label ticket__incl" data-astro-cid-oaf5dr2c>Included</p>
+      <ul class="check-list ticket__list" role="list" data-astro-cid-oaf5dr2c>
+        <li data-astro-cid-oaf5dr2c>The full app, unlocked for good</li><li data-astro-cid-oaf5dr2c>Every 1.x update</li><li data-astro-cid-oaf5dr2c>One person, up to 3 of your computers</li><li data-astro-cid-oaf5dr2c>Any mix of Windows, macOS and Linux</li><li data-astro-cid-oaf5dr2c>Every feature: auto-zoom, cursor effects, captions, 4K export</li><li data-astro-cid-oaf5dr2c>No account and no subscription</li>
+      </ul>
+    </div>
+    </div>
+    <p class="fine ticket__fine" data-astro-cid-oaf5dr2c>
+      14-day refund, no questions asked. The free trial has every feature; afterwards, recording and editing
+      keep working and exports carry a small watermark until you activate a license.
+    </p>
+  </div>
+  <div class="ticket__stub" aria-hidden="true" data-astro-cid-oaf5dr2c>
+    <span class="ticket__stub-admit" data-astro-cid-oaf5dr2c>Admit one</span>
+    <span class="ticket__stub-no" data-astro-cid-oaf5dr2c>No. 000059</span>
+    <span class="ticket__barcode" data-astro-cid-oaf5dr2c></span>
+    <span class="ticket__stub-row" data-astro-cid-oaf5dr2c>Row 1.x · Seat any</span>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+  <section class="section faq" id="faq" aria-labelledby="faq-title" data-astro-cid-ajsgapk5>
+  <div class="wrap faq__grid" data-astro-cid-ajsgapk5>
+    <div class="faq__intro cq" data-astro-cid-ajsgapk5>
+      <div class="slate label" aria-hidden="true">
+  <span class="slate__sc">Sc. 14</span>
+  <span class="slate__title">Production notes</span>
+  <span class="slate__rule"></span>
+  
+</div>
+      <h2 id="faq-title" class="display display--fit lines" style="margin-top:28px;--fit:17;--fit-max:5.25rem" data-astro-cid-ajsgapk5>
+        <span class="line" data-astro-cid-ajsgapk5><span data-astro-cid-ajsgapk5>Questions</span></span>
+        <span class="line" style="--i:1" data-astro-cid-ajsgapk5><span class="amber" data-astro-cid-ajsgapk5>from the crew.</span></span>
+      </h2>
+      <p class="muted reveal" style="margin-top:20px" data-astro-cid-ajsgapk5>
+        Lost your license key? <a href="/dollyscope-site/recover/" data-astro-cid-ajsgapk5>Recover it here</a>.
+      </p>
+    </div>
+    <div class="faq__list" data-astro-cid-ajsgapk5>
+      <details class="qa" name="faq" data-astro-cid-ajsgapk5>
+        <summary data-astro-cid-ajsgapk5><span class="qa__no label" aria-hidden="true" data-astro-cid-ajsgapk5>01</span>How does the free trial work?</summary>
+        <div class="qa__a" data-astro-cid-ajsgapk5>
+          <p data-astro-cid-ajsgapk5>
+            Download Dollyscope and use every feature for 14 days. No account, no card. When the trial ends,
+            recording and editing keep working; exports carry a small watermark until you activate a license.
+          </p>
+        </div>
+      </details>
+      <details class="qa" name="faq" data-astro-cid-ajsgapk5>
+        <summary data-astro-cid-ajsgapk5><span class="qa__no label" aria-hidden="true" data-astro-cid-ajsgapk5>02</span>What does a license cover?</summary>
+        <div class="qa__a" data-astro-cid-ajsgapk5>
+          <p data-astro-cid-ajsgapk5>
+            One license is for one person, on up to 3 of your computers, in any mix of Windows, macOS and
+            Linux. It unlocks the app for good and includes every update in version 1.x.
+          </p>
+        </div>
+      </details>
+      <details class="qa" name="faq" data-astro-cid-ajsgapk5>
+        <summary data-astro-cid-ajsgapk5><span class="qa__no label" aria-hidden="true" data-astro-cid-ajsgapk5>03</span>Can I get a refund?</summary>
+        <div class="qa__a" data-astro-cid-ajsgapk5>
+          <p data-astro-cid-ajsgapk5>
+            Yes. Within 14 days of purchase, for any reason, no questions asked.
+            <a href="/dollyscope-site/refund/" data-astro-cid-ajsgapk5>Read the refund policy</a>.
+          </p>
+        </div>
+      </details>
+      <details class="qa" name="faq" data-astro-cid-ajsgapk5>
+        <summary data-astro-cid-ajsgapk5><span class="qa__no label" aria-hidden="true" data-astro-cid-ajsgapk5>04</span>Does Dollyscope collect my data?</summary>
+        <div class="qa__a" data-astro-cid-ajsgapk5>
+          <p data-astro-cid-ajsgapk5>
+            No. There’s no account and no telemetry, nothing is uploaded and it works offline. It only goes online for an
+            optional update check (which you can turn off) and a one-time caption model download if you use captions.
+            <a href="/dollyscope-site/privacy/" data-astro-cid-ajsgapk5>Privacy policy</a>.
+          </p>
+        </div>
+      </details>
+      <details class="qa" name="faq" data-astro-cid-ajsgapk5>
+        <summary data-astro-cid-ajsgapk5><span class="qa__no label" aria-hidden="true" data-astro-cid-ajsgapk5>05</span>What do I need to run it?</summary>
+        <div class="qa__a" data-astro-cid-ajsgapk5>
+          <ul class="qa__reqs" data-astro-cid-ajsgapk5>
+            <li data-astro-cid-ajsgapk5><strong data-astro-cid-ajsgapk5>macOS:</strong> macOS 13 Ventura or later, Apple silicon or Intel</li>
+            <li data-astro-cid-ajsgapk5><strong data-astro-cid-ajsgapk5>Windows:</strong> Windows 10 (version 1903 or later) or Windows 11, x64</li>
+            <li data-astro-cid-ajsgapk5><strong data-astro-cid-ajsgapk5>Linux:</strong> Linux x86_64 with X11, or Wayland with PipeWire</li>
+          </ul>
+        </div>
+      </details>
+      <details class="qa" name="faq" data-astro-cid-ajsgapk5>
+        <summary data-astro-cid-ajsgapk5><span class="qa__no label" aria-hidden="true" data-astro-cid-ajsgapk5>06</span>Why does my computer warn me when I open it?</summary>
+        <div class="qa__a" data-astro-cid-ajsgapk5>
+          <p data-astro-cid-ajsgapk5>
+            Dollyscope is in early pre-release and the installers aren’t code-signed yet, so macOS Gatekeeper and
+            Windows SmartScreen show a warning the first time. On macOS, right-click the app and choose Open (or use
+            System Settings → Privacy &amp; Security → Open Anyway). On Windows, choose More info → Run anyway.
+            <a href="/dollyscope-site/download/#first-launch" data-astro-cid-ajsgapk5>Step-by-step instructions</a>.
+          </p>
+        </div>
+      </details>
+      <details class="qa" name="faq" data-astro-cid-ajsgapk5>
+        <summary data-astro-cid-ajsgapk5><span class="qa__no label" aria-hidden="true" data-astro-cid-ajsgapk5>07</span>How do updates work?</summary>
+        <div class="qa__a" data-astro-cid-ajsgapk5>
+          <p data-astro-cid-ajsgapk5>
+            Every 1.x update is included with your license. Dollyscope can check GitHub for new versions; the check is
+            optional and you can switch it off. New releases are always listed in the <a href="/dollyscope-site/changelog/" data-astro-cid-ajsgapk5>changelog</a>.
+          </p>
+        </div>
+      </details>
+      <details class="qa" name="faq" data-astro-cid-ajsgapk5>
+        <summary data-astro-cid-ajsgapk5><span class="qa__no label" aria-hidden="true" data-astro-cid-ajsgapk5>08</span>Does auto-zoom work on Linux and Wayland?</summary>
+        <div class="qa__a" data-astro-cid-ajsgapk5>
+          <p data-astro-cid-ajsgapk5>
+            Yes, on X11 and on Wayland with PipeWire. Some Wayland desktops hide clicks from apps; there, Dollyscope
+            still auto-zooms by following the pointer and what changes on screen.
+          </p>
+        </div>
+      </details>
+      <details class="qa" name="faq" data-astro-cid-ajsgapk5>
+        <summary data-astro-cid-ajsgapk5><span class="qa__no label" aria-hidden="true" data-astro-cid-ajsgapk5>09</span>Is it an Electron app?</summary>
+        <div class="qa__a" data-astro-cid-ajsgapk5>
+          <p data-astro-cid-ajsgapk5>No. Dollyscope is a native app built in Rust: a small download that starts fast.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+  <section class="wrapup" aria-labelledby="wrap-title" data-astro-cid-svka6dhd>
+  <div class="leak leak--amber wrapup__leak" aria-hidden="true" data-astro-cid-svka6dhd></div>
+  <div class="wrap wrapup__inner" data-astro-cid-svka6dhd>
+    <p class="label wrapup__kicker" aria-hidden="true" data-astro-cid-svka6dhd>Final scene</p>
+    <h2 id="wrap-title" class="display display--xl lines wrapup__title" data-astro-cid-svka6dhd>
+      <span class="line" data-astro-cid-svka6dhd><span data-astro-cid-svka6dhd>That’s a wrap.</span></span>
+    </h2>
+    <p class="wrapup__tagline reveal" data-astro-cid-svka6dhd>Windows, Mac and Linux. Pay once.</p>
+    <div class="wrapup__cta reveal" style="--i:1" data-astro-cid-svka6dhd>
+      <a class="btn btn--primary btn--lg" href="/dollyscope-site/download/" data-astro-cid-svka6dhd>Download the free trial</a>
+      <a class="btn btn--lg" href="/dollyscope-site/buy/" data-astro-cid-svka6dhd>
+        Buy for $59
+        <s class="strike" data-astro-cid-svka6dhd><span class="visually-hidden" data-astro-cid-svka6dhd>regular price </span>$89</s>
+      </a>
+    </div>
+    <p class="fine reveal" style="--i:2" data-astro-cid-svka6dhd>14-day full-featured trial · Windows 10+, macOS 13+, Linux x86_64</p>
+  </div>
+</section>
+  <script type="module">var e=window.matchMedia(`(prefers-reduced-motion: reduce)`),t=navigator.connection?.saveData===!0,n=[];function r(e){let t=e.videos.some(e=>!e.paused);for(let n of e.buttons){n.dataset.state=t?`playing`:`paused`;let e=n.querySelector(`[data-label]`);e&&(e.textContent=t?`Pause`:`Play`)}}function i(e){if(!e.loaded){e.loaded=!0;for(let t of e.videos){let e=t.dataset.src;e&&!t.getAttribute(`src`)&&(t.src=e,t.load())}}}function a(e){i(e);for(let t of e.videos)t.play().catch(()=>{e.userPaused=!0,r(e)})}function o(e){for(let t of e.videos)t.pause()}function s(){return!e.matches&&!t}document.querySelectorAll(`[data-video-group]`).forEach(e=>{let t=Array.from(e.querySelectorAll(`video[data-src]`));if(!t.length)return;let i={root:e,videos:t,buttons:Array.from(e.querySelectorAll(`[data-video-toggle]`)),userPaused:!s(),visible:!1,loaded:!1};if(n.push(i),i.userPaused)for(let e of t)e.autoplay=!1;for(let e of t)e.addEventListener(`play`,()=>r(i)),e.addEventListener(`pause`,()=>r(i));for(let e of i.buttons)e.addEventListener(`click`,()=>{i.videos.some(e=>!e.paused)?(i.userPaused=!0,o(i)):(i.userPaused=!1,a(i)),r(i)});if(r(i),t.length>1){let[e,...n]=t;window.setInterval(()=>{if(!e.paused)for(let t of n)Math.abs(t.currentTime-e.currentTime)>.12&&(t.currentTime=e.currentTime)},1500)}});function c(){for(let e of n)e.videos.some(e=>e.dataset.eager!==void 0)&&!e.userPaused&&a(e)}if(document.readyState===`complete`?setTimeout(c,200):window.addEventListener(`load`,()=>setTimeout(c,200),{once:!0}),`IntersectionObserver`in window){let e=new IntersectionObserver(t=>{for(let r of t){if(!r.isIntersecting)continue;let t=n.find(e=>e.root===r.target);t&&(e.unobserve(r.target),t.userPaused||a(t))}},{rootMargin:`300px 0px`}),t=new IntersectionObserver(e=>{for(let t of e){let e=n.find(e=>e.root===t.target);e&&(e.visible=t.isIntersecting,e.loaded&&(e.visible?e.userPaused||a(e):o(e)))}});for(let r of n)r.videos.some(e=>e.dataset.eager!==void 0)||e.observe(r.root),t.observe(r.root)}document.querySelectorAll(`[data-compare]`).forEach(e=>{let t=e.querySelector(`[data-compare-range]`);if(!t)return;let n=()=>{e.style.setProperty(`--pos`,`${t.value}%`),t.setAttribute(`aria-valuetext`,`${t.value}% raw, ${100-Number(t.value)}% Dollyscope`)};t.addEventListener(`input`,n),n()});</script>
+
+    </main>
+    <footer class="credits">
+  <div class="wrap">
+    <svg class="credits__mark" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ftr-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232127"></stop>
+      <stop offset="1" stop-color="#09090B"></stop>
+    </linearGradient>
+    <radialGradient id="ftr-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFB13B" stop-opacity="0.3"></stop>
+      <stop offset="1" stop-color="#FFB13B" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="ftr-lens" cx="0.36" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#FFE3A6"></stop>
+      <stop offset="0.42" stop-color="#FFB13B"></stop>
+      <stop offset="1" stop-color="#E5780A"></stop>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#ftr-tile)"></rect>
+  <rect x="5" y="5" width="1014" height="1014" rx="225" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="10"></rect>
+  <circle cx="512" cy="512" r="330" fill="url(#ftr-glow)"></circle>
+  <g fill="none" stroke="#F4F1EA" stroke-width="72" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M224 400V320a96 96 0 0 1 96-96h80"></path>
+    <path d="M400 800h-80a96 96 0 0 1-96-96v-80"></path>
+    <path d="M562 228.4A288 288 0 0 1 562 795.6"></path>
+  </g>
+  <circle cx="512" cy="512" r="160" fill="url(#ftr-lens)"></circle>
+  <ellipse cx="457.6" cy="452.8" rx="46" ry="27" transform="rotate(-40 457.6 452.8)" fill="#FFFFFF" fill-opacity="0.6"></ellipse>
+  <circle cx="697.1" cy="291.4" r="54" fill="#111014"></circle>
+  <circle cx="697.1" cy="291.4" r="42" fill="#FF453A"></circle>
+</svg>
+    <p class="credits__title">DOLLYSCOPE</p>
+    <p class="label" style="margin-top:12px;color:var(--ink-2)">Windows, Mac and Linux. Pay once.</p>
+    <dl class="credits__roll">
+      <div class="credits__row reveal" style="--i:0">
+            <dt class="credits__role">Directed by</dt>
+            <dd class="credits__name">You</dd>
+          </div><div class="credits__row reveal" style="--i:1">
+            <dt class="credits__role">Camera work</dt>
+            <dd class="credits__name">Auto-zoom</dd>
+          </div><div class="credits__row reveal" style="--i:2">
+            <dt class="credits__role">Steadicam</dt>
+            <dd class="credits__name">Cursor glide</dd>
+          </div><div class="credits__row reveal" style="--i:3">
+            <dt class="credits__role">Built in</dt>
+            <dd class="credits__name">Rust, natively</dd>
+          </div><div class="credits__row reveal" style="--i:4">
+            <dt class="credits__role">Filmed on</dt>
+            <dd class="credits__name">Windows · macOS · Linux</dd>
+          </div>
+    </dl>
+    <nav class="credits__nav" aria-label="Footer">
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/dollyscope-site/#scenes">Features</a></li>
+          <li><a href="/dollyscope-site/#pricing">Pricing</a></li>
+          <li><a href="/dollyscope-site/changelog/">Changelog</a></li>
+          <li><a href="/dollyscope-site/#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get it</h2>
+        <ul>
+          <li><a href="/dollyscope-site/download/">Download</a></li>
+          <li><a href="/dollyscope-site/buy/">Buy a license</a></li>
+          <li><a href="/dollyscope-site/recover/">Recover a license key</a></li>
+          <li><a href="https://github.com/nearbycoder/dollyscope-site/releases" rel="noopener">All releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/dollyscope-site/privacy/">Privacy</a></li>
+          <li><a href="/dollyscope-site/terms/">Terms (EULA)</a></li>
+          <li><a href="/dollyscope-site/refund/">Refunds</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><span class="muted">[support email]</span></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="credits__fin">
+      <p class="label">No telemetry was collected in the making of this film.</p>
+      <p>© 2026 [Seller legal name]. Dollyscope is a pre-release product.</p>
+    </div>
+  </div>
+</footer>
+    <div class="grain" aria-hidden="true"></div>
+    <script type="module">var e=document.documentElement,t=`ds-theme`,n=window.matchMedia(`(prefers-color-scheme: light)`);function r(){let t=e.getAttribute(`data-theme`);return t===`light`||t===`dark`?t:n.matches?`light`:`dark`}function i(){let e=r()===`light`;document.querySelectorAll(`[data-theme-toggle]`).forEach(t=>{t.setAttribute(`aria-pressed`,String(e))}),document.dispatchEvent(new CustomEvent(`ds:theme`,{detail:r()}))}document.querySelectorAll(`[data-theme-toggle]`).forEach(n=>{n.addEventListener(`click`,()=>{let n=r()===`light`?`dark`:`light`;e.setAttribute(`data-theme`,n);try{localStorage.setItem(t,n)}catch{}i()})}),n.addEventListener(`change`,i),i(),document.querySelectorAll(`[data-menu]`).forEach(e=>{e.addEventListener(`click`,t=>{t.target.closest(`a`)&&(e.open=!1)}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())}),document.addEventListener(`click`,t=>{e.open&&!e.contains(t.target)&&(e.open=!1)})});var a=document.querySelectorAll(`.reveal, .lines, .push, [data-inview]`);if(`IntersectionObserver`in window){let e=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&(n.target.classList.add(`is-in`),e.unobserve(n.target))},{rootMargin:`0px 0px -8% 0px`,threshold:.12});a.forEach(t=>e.observe(t));let t=new IntersectionObserver(e=>{for(let t of e)t.target.classList.toggle(`paused`,!t.isIntersecting)});document.querySelectorAll(`[data-loop]`).forEach(e=>{e.classList.add(`paused`),t.observe(e)})}else a.forEach(e=>e.classList.add(`is-in`));</script>
+  </body>
+</html>

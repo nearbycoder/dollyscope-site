@@ -1,0 +1,33 @@
+{
+  "name": "Dollyscope",
+  "short_name": "Dollyscope",
+  "description": "The pay-once screen recorder for Windows, macOS and Linux that edits like a pro, automatically.",
+  "start_url": "/dollyscope-site/",
+  "scope": "/dollyscope-site/",
+  "display": "browser",
+  "background_color": "#08080A",
+  "theme_color": "#08080A",
+  "icons": [
+    {
+      "src": "/dollyscope-site/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/dollyscope-site/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/dollyscope-site/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/dollyscope-site/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
